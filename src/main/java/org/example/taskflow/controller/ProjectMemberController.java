@@ -28,4 +28,10 @@ public class ProjectMemberController {
         service.removeMember(projectId, userId);
         return ResponseEntity.noContent().build();
     }
+
+    @DeleteMapping("/{projectId}/leave")
+    public ResponseEntity<Void> leaveProject(@PathVariable Long projectId){
+        service.leaveProject(projectId);
+        return ResponseEntity.noContent().build();
+    }
 }

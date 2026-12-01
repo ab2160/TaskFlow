@@ -69,4 +69,25 @@ public class ProjectMemberService {
 
         projectMemberRepository.delete(projectMember);
     }
+
+    private User getCurrentUser(){
+        String email = SecurityContextHolder.getContext().getAuthentication().getName();
+        return userRepository.findByEmail(email);
+    }
+
+    public void leaveProject(Long projectId) {
+
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Project not found"));
+        User currentUser = getCurrentUser();
+
+        if(project.getOwner().getId().equals(currentUser.getId())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Project owner cannot leave the project");
+        }
+
+        ProjectMember projectMember = projectMemberRepository.findByProjectAndUser(project, currentUser)
+                        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Not a member of this project"));
+
+        projectMemberRepository.delete(projectMember);
+    }
 }
