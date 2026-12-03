@@ -94,7 +94,13 @@ public class InvitationService {
         invitation.setStatus(InvitationStatus.ACCEPTED);
         invitationRepository.save(invitation);
 
-        return new InvitationResponse("Invitation accepted");
+        InvitationResponse response = new InvitationResponse("Invitation accepted");
+        response.setId(invitation.getId());
+        response.setInviteeEmail(invitation.getInviteeEmail());
+        response.setProjectId(invitation.getProject().getId());
+        response.setProjectName(invitation.getProject().getName());
+        response.setStatus((invitation.getStatus()));
+        return response;
     }
 
     public InvitationResponse declineInvitation(String token){

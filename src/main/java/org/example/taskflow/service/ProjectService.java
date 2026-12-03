@@ -3,6 +3,7 @@ package org.example.taskflow.service;
 import org.example.taskflow.entity.Project;
 import org.example.taskflow.entity.ProjectMember;
 import org.example.taskflow.entity.User;
+import org.example.taskflow.enums.ProjectStatus;
 import org.example.taskflow.repository.ProjectMemberRepository;
 import org.example.taskflow.repository.ProjectRepository;
 import org.example.taskflow.dto.ProjectRequest;
@@ -46,7 +47,7 @@ public class ProjectService {
         project.setName(request.getName());
         project.setDescription(request.getDescription());
         project.setOwner(currentUser);
-        project.setStatus(request.getStatus());
+        project.setStatus(ProjectStatus.PLANNED);
         project.setDeadline(request.getDeadline());
         if(request.getDeadline() != null && request.getDeadline().isBefore(LocalDateTime.now())){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Dead line cannot be in the past");

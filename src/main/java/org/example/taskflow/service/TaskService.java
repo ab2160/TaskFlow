@@ -4,6 +4,7 @@ import org.example.taskflow.dto.TaskRequest;
 import org.example.taskflow.entity.Project;
 import org.example.taskflow.entity.Task;
 import org.example.taskflow.entity.User;
+import org.example.taskflow.enums.TaskStatus;
 import org.example.taskflow.repository.ProjectMemberRepository;
 import org.example.taskflow.repository.ProjectRepository;
 import org.example.taskflow.repository.TaskRepository;
@@ -50,7 +51,7 @@ public class TaskService {
         Task task = new Task();
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
-        task.setStatus(request.getStatus());
+        task.setStatus(TaskStatus.TODO);
         task.setPriority(request.getPriority());
         if (request.getDueDate() != null && request.getDueDate().isBefore(LocalDateTime.now())){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Due date cannot be in the past");
