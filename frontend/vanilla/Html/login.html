@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow-Login</title>
+    <link rel="stylesheet" href="../CSS/common.css">
+    <link rel="stylesheet" href="../CSS/login.css">
+</head>
+
+<body>
+    <header>
+        <div class="navigation">
+            <div class="logo-container">
+                <a href="homePage.html" id="logo-link">
+                    <img src="../Images/TaskFlow.svg" alt="TaskFlow logo" class="taskflow-logo">
+                </a>
+            </div>
+
+            <nav class="navigation-links">
+                <a href="homePage.html" class="nav-link">Home</a>
+                <a href="#why-choose-section" class="about-section">About</a>
+                <a href="login.html" id="login-button">Login</a>
+                <button id="theme-toggle-button">☼</button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="login-section">
+        <div class="login-image-container">
+            <h2 class="login-image-title">
+                Manage your projects and
+                collaborate with your team.
+            </h2>
+
+            <img src="../Images/LoginPageImage.jfif" alt="TaskFlow Collaboration Illustration"
+                id="login-dashboard-image">
+        </div>
+
+        <div class="login-form-container">
+            <h1 class="login-title">Sign in to TaskFlow</h1>
+
+            <form id="login-form">
+                <div class="form-group">
+                    <input type="text" id="username-or-email" placeholder="" required>
+                    <label for="username-or-email">username or email</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="" required>
+                    <label for="password">password</label>
+                </div>
+                <div class="forgot-password-container">
+                    <a href="#" id="forgot-password-link">Forgot Password?</a>
+                </div>
+                <button id="login-submit-button" type="submit">Login</button>
+            </form>
+
+            <div class="register-navigation">
+                <span>No account?</span>
+                <a href="register.html" id="create-account-link">Create New Account</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

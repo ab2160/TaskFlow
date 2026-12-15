@@ -1,0 +1,137 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: inter, sans-serif;
+    background-color: #F5F8FF;
+}
+
+a {
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+header {
+    display: flex;
+    justify-content: center;
+    top: 0;
+    position: sticky;
+    margin: 10px;
+    z-index: 1000;
+}
+
+.navigation {
+    width: 868px;
+    height: 97px;
+    background-color: rgba(186, 186, 186, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    align-content: center;
+    border-radius: 20px;
+}
+
+.navigation-links {
+    display: flex;
+    gap: 42px;
+    background-color: white;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+.navigation-links>a {
+    padding: 10px 20px;
+    text-align: center;
+    color: black;
+}
+
+.navigation-links>a:hover {
+    background-color: #5E5E5E;
+    color: white;
+    border-radius: 5px;
+}
+
+.navigation-links>a:active {
+    background-color: black;
+    color: white;
+}
+
+#theme-toggle-button {
+    background-color: #1F1E1E;
+    color: white;
+    font-size: 16px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+footer {
+    background-color: white;
+    padding: 60px 80px;
+}
+
+.logo-description {
+    width: 200px;
+    font-size: 14px;
+    line-height: 24px;
+    color: #566780;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.footer-link-container{
+    display: flex;
+    justify-content: flex-end;
+    gap: 100px;
+    margin-right: 100px;
+}
+.products-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.resource-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.footer-link-container a {
+    font-size: 13px;
+    color: #566780;
+}
+
+footer hr{
+    margin: 50px 0px;
+    background: #E3EAF4;
+    border: none;
+    height: 2px;
+}
+
+.end{
+    display: flex;
+    justify-content: space-between;
+}
+.end > p{
+    color: #566780;
+    font-size: 12px;
+}
