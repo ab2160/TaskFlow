@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskFlow-Sign Up</title>
+    <link rel="icon" href="../Images/icon.svg" type="image/svg">
     <link rel="stylesheet" href="../CSS/common.css">
     <link rel="stylesheet" href="../CSS/register.css">
 </head>
@@ -19,7 +20,7 @@
             <nav class="navigation-links">
                 <a href="homePage.html" class="nav-link">Home</a>
                 <a href="#why-choose-section" class="about-section">About</a>
-                <a href="login.html" id="login-button">Login</a>
+                <a href="login.html" id="login-button">Sign In</a>
                 <button id="theme-toggle-button">☼</button>
             </nav>
         </div>
@@ -33,9 +34,31 @@
             <form id="registration-form">
                 <div class="form-group">
                     <input type="text" id="name" name="name" placeholder="" required>
-                    <label for="name">Name</label>
+                    <label for="name">name</label>
                 </div>
+
+                <div class="form-group">
+                    <input type="text" id="username" name="username" placeholder="" required>
+                    <label for="username">username</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" id="email" name="email" placeholder="" required>
+                    <label for="email">email</label>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="password" name="password" placeholder="" required>
+                    <label for="password">password</label>
+                </div>
+
+                <button id="signup-button">Sign Up</button>
             </form>
+
+            <div class="login-navigation">
+                <span>Already have an account</span>
+                <a href="login.html" id="login-link">Sign In</a>
+            </div>
         </div>
     </main>
 </body>

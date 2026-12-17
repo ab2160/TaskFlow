@@ -150,6 +150,10 @@
     gap: 20px;
     overflow: auto;
     scroll-behavior: smooth;
+    scrollbar-width: 0;
+}
+.choose-container::-webkit-scrollbar{
+    display: none;
 }
 
 .choose-card {
@@ -185,11 +189,10 @@
 }
 
 .everything-grid {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-    padding: 20px 60px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    padding: 50px 80px 80px;
 }
 
 .everything-card {

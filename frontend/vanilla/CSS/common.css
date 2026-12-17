@@ -29,13 +29,15 @@ header {
 
 .navigation {
     width: 868px;
-    height: 97px;
-    background-color: rgba(186, 186, 186, 0.5);
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.36);
+    backdrop-filter: blur(10px);
     display: flex;
     align-items: center;
     justify-content: space-around;
     align-content: center;
     border-radius: 20px;
+    border: 1px solid rgba(158, 158, 158, 0.5);
 }
 
 .navigation-links {
