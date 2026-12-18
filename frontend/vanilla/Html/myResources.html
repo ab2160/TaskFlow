@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow-My Resources</title>
+    <link rel="stylesheet" href="../CSS/common.css">
+    <link rel="stylesheet" href="../CSS/myResources.css">
+    <link rel="stylesheet" href="../CSS/project.css">
+    <link rel="shortcut icon" href="../Images/icon.svg" type="image/svg">
+</head>
+<body>
+    <header>
+        <div class="navigation">
+            <div class="logo-container">
+                <a href="project.html" id="logo-link">
+                    <img src="../Images/TaskFlow.svg" alt="TaskFlow logo" class="taskflow-logo">
+                </a>
+            </div>
+
+            <nav class="navigation-links">
+                <a href="project.html" class="nav-link">Project</a>
+                <a href="myResources.html" class="resource-section">My Resources</a>
+                <button id="create-project-button">+ Create</button>
+                <button id="theme-toggle-button">☼</button>
+                <div class="hamburger">
+                    <span style="font-size: 30px;">☰</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="resource-section">
+        <div class="resource-container">
+            <div class="resource-list" id="resource-list">
+                <article class="resource-card">
+                    <div class="resource-information">
+                        <h3 class="resource-name">Project Requirements.pdf</h3>
+                        <p class="resource-date">Dec 18, 2026</p>
+                        <p class="resource-size">Resource size: 2 KB</p>
+                    </div>
+
+                    <div class="resource-actions">
+                        <button class="resource-open-button">🗁</button>
+                        <button class="resource-delete-button">🗑︎</button>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-information">
+                        <h3 class="resource-name">TaskFlow design.pdf</h3>
+                        <p class="resource-date">Dec 17, 2026</p>
+                        <p class="resource-size">Resource size: 5 KB</p>
+                    </div>
+
+                    <div class="resource-actions">
+                        <button class="resource-open-button">🗁</button>
+                        <button class="resource-delete-button">🗑︎</button>
+                    </div>
+                </article>
+
+                <article class="resource-card">
+                    <div class="resource-information">
+                        <h3 class="resource-name">Database Schema.pdf</h3>
+                        <p class="resource-date">Dec 16, 2026</p>
+                        <p class="resource-size">Resource size: 3 KB</p>
+                    </div>
+
+                    <div class="resource-actions">
+                        <button class="resource-open-button">🗁</button>
+                        <button class="resource-delete-button">🗑︎</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="create-project">
+            <div class="create-project-modal" role="dialog">
+                <div class="modal-header">
+                    <h2 id="modal-title">Create Project</h2>
+                    <button id="close-modal-button" type="button">&times;</button>
+                </div>
+
+                <form id="create-project-form">
+                    <div class="form-group">
+                        <label for="project-name">Project Name</label>
+                        <input type="text" id="project-name" placeholder="Enter project name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-description">Project Description</label>
+                        <textarea id="project-description" placeholder="Describe your project" rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-deadline">Deadline</label>
+                        <input type="date" id="project-deadline">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button id="cancel-project-button" type="button">Cancel</button>
+                        <button id="submit-project-button" type="submit">Create Project</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    <script src="../JS/myResource.js"></script>
+</body>
+</html>

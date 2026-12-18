@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow-Project</title>
+    <link rel="stylesheet" href="../CSS/common.css">
+    <link rel="stylesheet" href="../CSS/project.css">
+    <link rel="shortcut icon" href="../Images/icon.svg" type="image/svg">
+</head>
+
+<body>
+    <header>
+        <div class="navigation">
+            <div class="logo-container">
+                <a href="project.html" id="logo-link">
+                    <img src="../Images/TaskFlow.svg" alt="TaskFlow logo" class="taskflow-logo">
+                </a>
+            </div>
+
+            <nav class="navigation-links">
+                <a href="project.html" class="nav-link">Project</a>
+                <a href="myResources.html" class="resource-section">My Resources</a>
+                <button id="create-project-button" type="button">+ Create</button>
+                <button id="theme-toggle-button">☼</button>
+                <div class="hamburger">
+                    <span style="font-size: 30px;">☰</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main id="project-dashboard">
+        <div class="project-container">
+            <div class="project-header">
+                <h1 class="project-title">Projects</h1>
+            </div>
+
+            <div class="project-board">
+                <section class="planned-column">
+                    <div class="project-column-header">
+                        <h2 class="planned-status">
+                            Planned
+                            <span class="project-count">3</span>
+                        </h2>
+                    </div>
+
+                    <div class="project-list" id="planned-projects">
+                        <article class="project-card">
+                            <div class="drag-handle" title="Drag project">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <a href="tasks.html" class="project-card-link">
+                                <h3 class="project-card-title">TaskFlow Mobile App</h3>
+                                <p class="project-card-description">A mobile version of TaskFlow.</p>
+                            </a>
+
+                            <div class="project-card-footer">
+                                <div class="project-statistics">
+                                    <span class="project-member-count">4 members</span>
+                                    <span class="project-task-count">12 tasks</span>
+                                </div>
+
+                                <div class="project-avatars">
+                                    <span class="member-avatar">A</span>
+                                    <span class="member-avatar">B</span>
+                                    <span class="member-avatar">K</span>
+                                    <span class="member-avatar">P</span>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="drag-handle" title="Drag project">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <a href="tasks.html" class="project-card-link">
+                                <h3 class="project-card-title">TaskFlow Mobile App</h3>
+                                <p class="project-card-description">A mobile version of TaskFlow.</p>
+                            </a>
+
+                            <div class="project-card-footer">
+                                <div class="project-statistics">
+                                    <span class="project-member-count">4 members</span>
+                                    <span class="project-task-count">12 tasks</span>
+                                </div>
+
+                                <div class="project-avatars">
+                                    <span class="member-avatar">A</span>
+                                    <span class="member-avatar">B</span>
+                                    <span class="member-avatar">K</span>
+                                    <span class="member-avatar">P</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="in-progress-column">
+                    <div class="project-column-header">
+                        <h2 class="in-progress-status">
+                            In Progress
+                            <span class="project-count">2</span>
+                        </h2>
+                    </div>
+
+                    <div class="project-list" id="in-progress-projects">
+                        <article class="project-card">
+                            <div class="drag-handle" title="Drag project">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <a href="tasks.html" class="project-card-link">
+                                <h3 class="project-card-title">Project Course Vault</h3>
+                                <p class="project-card-description">A university resource center.</p>
+                            </a>
+
+                            <div class="project-card-footer">
+                                <div class="project-statistics">
+                                    <span class="project-member-count">3 members</span>
+                                    <span class="project-task-count">12 tasks</span>
+                                </div>
+
+                                <div class="project-avatars">
+                                    <span class="member-avatar">A</span>
+                                    <span class="member-avatar">B</span>
+                                    <span class="member-avatar">K</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="completed-column">
+                    <div class="project-column-header">
+                        <h2 class="completed-status">
+                            Complteted
+                            <span class="project-count">1</span>
+                        </h2>
+                    </div>
+
+                    <div class="project-list" id="completed-projects">
+                        <article class="project-card">
+                            <div class="drag-handle" title="Drag project">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <a href="tasks.html" class="project-card-link">
+                                <h3 class="project-card-title">TaskFlow Test demo</h3>
+                                <p class="project-card-description">Testing LocalDateTime.</p>
+                            </a>
+
+                            <div class="project-card-footer">
+                                <div class="project-statistics">
+                                    <span class="project-member-count">2 members</span>
+                                    <span class="project-task-count">5 tasks</span>
+                                </div>
+
+                                <div class="project-avatars">
+                                    <span class="member-avatar">A</span>
+                                    <span class="member-avatar">B</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="cancelled-column">
+                    <div class="project-column-header">
+                        <h2 class="cancelled-status">
+                            Cancelled
+                            <span class="project-count">1</span>
+                        </h2>
+                    </div>
+
+                    <div class="project-list" id="cancelled-projects">
+                        <article class="project-card">
+                            <div class="drag-handle" title="Drag project">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <a href="tasks.html" class="project-card-link">
+                                <h3 class="project-card-title">TaskFlow Mobile App</h3>
+                                <p class="project-card-description">A mobile version of TaskFlow.</p>
+                            </a>
+
+                            <div class="project-card-footer">
+                                <div class="project-statistics">
+                                    <span class="project-member-count">4 members</span>
+                                    <span class="project-task-count">12 tasks</span>
+                                </div>
+
+                                <div class="project-avatars">
+                                    <span class="member-avatar">A</span>
+                                    <span class="member-avatar">B</span>
+                                    <span class="member-avatar">K</span>
+                                    <span class="member-avatar">P</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div class="modal" id="create-project">
+            <div class="create-project-modal" role="dialog">
+                <div class="modal-header">
+                    <h2 id="modal-title">Create Project</h2>
+                    <button id="close-modal-button" type="button">&times;</button>
+                </div>
+
+                <form id="create-project-form">
+                    <div class="form-group">
+                        <label for="project-name">Project Name</label>
+                        <input type="text" id="project-name" placeholder="Enter project name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-description">Project Description</label>
+                        <textarea id="project-description" placeholder="Describe your project" rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-deadline">Deadline</label>
+                        <input type="date" id="project-deadline">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button id="cancel-project-button" type="button">Cancel</button>
+                        <button id="submit-project-button" type="submit">Create Project</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="../JS/project.js"></script>
+</body>
+
+</html>
