@@ -1,9 +1,3 @@
-const hamburger = document.querySelector(".hamburger");
-const navigation = document.querySelector(".navigation-links");
-hamburger.addEventListener("click", () => {
-    navigation.classList.toggle("open");
-});
-
 const createProjectButton = document.getElementById("create-project-button");
 const createProjectModal = document.getElementById("create-project");
 const closeModalButton = document.getElementById("close-modal-button");
