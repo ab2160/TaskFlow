@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="356a308b-2638-4b5d-bea2-2bc0983d5e0c" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/org/example/taskflow/config/SecurityConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/org/example/taskflow/config/SecurityConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vanilla/CSS/common.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vanilla/CSS/common.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vanilla/CSS/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vanilla/CSS/login.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vanilla/CSS/project.css" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vanilla/CSS/project.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vanilla/Html/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vanilla/Html/login.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vanilla/Html/project.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vanilla/Html/project.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vanilla/Html/register.html" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vanilla/Html/register.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/frontend/vanilla/JS/project.js" beforeDir="false" afterPath="$PROJECT_DIR$/frontend/vanilla/JS/project.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0001335807740797" />
+      <entry key="MS500" value="1.167937928215162" />
+      <entry key="S2" value="1.640261904791073" />
+      <entry key="S5" value="1.883995268061506" />
+      <entry key="S10" value="2.356528261253559" />
+      <entry key="S30" value="4.417097382654248" />
+      <entry key="S60" value="7.457357531816176" />
+      <entry key="M2" value="12.413837382896903" />
+      <entry key="M5" value="18.82978292390728" />
+      <entry key="M10" value="22.0327998865248" />
+      <entry key="M15" value="23.261591035159963" />
+      <entry key="M30" value="24.581599889229636" />
+      <entry key="H1" value="25.278030612491204" />
+      <entry key="H2" value="25.635762153211644" />
+      <entry key="H4" value="25.817060056027753" />
+      <entry key="D1" value="25.96939531628175" />
+      <entry key="W1" value="25.995625084836938" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="2.412465858159174E-132" />
+      <entry key="S2" value="1.246279048212952E-33" />
+      <entry key="S5" value="6.890426707997771E-14" />
+      <entry key="S10" value="2.6249622298230817E-7" />
+      <entry key="S30" value="0.00640286511513836" />
+      <entry key="S60" value="0.08001790496594095" />
+      <entry key="M2" value="0.2828743625108873" />
+      <entry key="M5" value="0.6034446416671835" />
+      <entry key="M10" value="0.7768169936781658" />
+      <entry key="M15" value="0.845043654790821" />
+      <entry key="M30" value="0.9192625603116991" />
+      <entry key="H1" value="0.9587818105865898" />
+      <entry key="H2" value="0.9791740450944308" />
+      <entry key="H4" value="0.9895322355004061" />
+      <entry key="D1" value="0.9982477142309828" />
+      <entry key="W1" value="0.9997494852672634" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8123572017073631" />
+      <entry key="MS500" value="1.1192481710558027" />
+      <entry key="S2" value="1.6221848510341197" />
+      <entry key="S5" value="1.8693738977489223" />
+      <entry key="S10" value="2.3171686758457226" />
+      <entry key="S30" value="4.356745837907699" />
+      <entry key="S60" value="7.463482858475765" />
+      <entry key="M2" value="12.623051986102341" />
+      <entry key="M5" value="19.383248054345827" />
+      <entry key="M10" value="22.779307812057127" />
+      <entry key="M15" value="24.085050220544826" />
+      <entry key="M30" value="25.489324880586242" />
+      <entry key="H1" value="26.230846044553594" />
+      <entry key="H2" value="26.611902134677326" />
+      <entry key="H4" value="26.805062352203855" />
+      <entry key="D1" value="26.96738623167049" />
+      <entry key="W1" value="26.995337840041103" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3O0IbWUv25OMgbRuoUK1Y4BFssa" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/Abreham/OneDrive/Desktop/TaskFlow",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.200" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="356a308b-2638-4b5d-bea2-2bc0983d5e0c" name="Changes" comment="" />
+      <created>1798274203809</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1798274203809</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

@@ -33,11 +33,8 @@ public class AuthController {
     }
 
    @PostMapping("/login")
-    public ResponseEntity<?> login(@Valid @RequestBody LoginRequest request){
-        Optional<String> token = authService.login(request);
-        if (token.isPresent()){
-            return ResponseEntity.ok(new AuthResponse(token.get()));
-        }
-        return ResponseEntity.status(401).body("Invalid email or password");
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request){
+        AuthResponse response = authService.login(request);
+        return ResponseEntity.ok(response);
    }
 }

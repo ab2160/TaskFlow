@@ -46,6 +46,10 @@ header {
     padding: 10px 20px;
 }
 
+.taskflow-logo{
+    height: 50px;
+}
+
 .hamburger {
     display: none;
 }
@@ -233,4 +237,11 @@ footer hr {
     .end>p {
         margin: 6px 0;
     }
+}
+
+:root {
+    --avatar-purple: #7C3AED;
+    --avatar-pink: #F59AA3;
+    --avatar-green: #86D9A0;
+    --avatar-blue: #93C5FD;
 }

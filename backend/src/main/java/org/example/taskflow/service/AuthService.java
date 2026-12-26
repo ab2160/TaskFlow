@@ -1,5 +1,6 @@
 package org.example.taskflow.service;
 
+import org.example.taskflow.dto.AuthResponse;
 import org.example.taskflow.entity.User;
 import org.example.taskflow.repository.UserRepository;
 import org.example.taskflow.dto.RegisterRequest;
@@ -38,7 +39,7 @@ public class AuthService {
         return Optional.of(repo.save(user));
     }
 
-    public Optional<String> login(LoginRequest request){
+    public AuthResponse login(LoginRequest request){
         User user = repo.findByEmail(request.getIdentifier());
         if(user == null){
             user = repo.findByUsername(request.getIdentifier())
@@ -47,6 +48,7 @@ public class AuthService {
         if(!passwordEncoder.matches(request.getPassword(), user.getPassword())){
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials");
         }
-        return Optional.of(jwtService.generateToken(user.getEmail()));
+        String token = jwtService.generateToken(user.getEmail());
+        return new AuthResponse(token, user.getName(), user.getId());
     }
 }
