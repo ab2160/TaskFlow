@@ -13,3 +13,12 @@ if(Name && userAvatar && userId){
     userAvatar.textContent = Name.charAt(0).toUpperCase();
     userAvatar.style.backgroundColor = getAvatarColor(userId);
 }
+
+function createMemberAvatar(user){
+    const avatar = document.createElement("span");
+    avatar.className = "member-avatar";
+    const name = user.name;
+    avatar.textContent = name.trim().charAt(0).toUpperCase();
+    avatar.style.backgroundColor = getAvatarColor(user.id);
+    return avatar;
+}

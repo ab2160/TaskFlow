@@ -238,6 +238,7 @@
 }
 
 .project-card{
+    position: relative;
     width: 100%;
     min-width: none;
     background-color: white;
@@ -253,26 +254,73 @@
     box-shadow: 0px 10px 20px rgba(20, 43, 77, 0.18);
 }
 
-.drag-handle {
+.project-card-menu{
     position: absolute;
-    top: 20px;
-    left: 12px;
-    display: grid;
-    grid-template-columns: 4px 4px;
-    gap: 2px;
+    top: 10px;
+    right: 0px;
+}
+
+.project-menu-button {
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-size: 22px;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.project-menu-button:hover {
+    background-color: #F1F5F9;
+}
+
+.project-menu-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 150px;
+    padding: 6px;
+    background-color: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.project-menu-dropdown.open {
+    display: none;
+}
+
+.project-menu-dropdown button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.project-menu-dropdown button:hover {
+    background-color: #F1F5F9;
+}
+
+.delete-project-button {
+    color: #DC2626;
+}
+
+.drag-handle-container{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 10px;
+}
+.project-drag-handle {
+    font-size: 18px;
+    color: #94A3B8;
     cursor: grab;
-    padding: 3px;
-}
-
-.drag-handle span {
-    width: 3px;
-    height: 3px;
-    background-color: #62748E;
-    border-radius: 50%;
-}
-
-.drag-handle:active {
-    cursor: grabbing;
+    flex-shrink: 0;
+    margin-top: 3px;
 }
 
 .project-card-link {
@@ -322,21 +370,15 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background-color: #7C3AED;
     color: white;
     font-size: 10px;
     font-weight: 700;
     border: 2px solid white;
     margin-left: -6px;
 }
-.member-avatar:nth-child(2) {
-    background-color: #F59E9E;
-}
-.member-avatar:nth-child(3) {
-    background-color: #86D99A;
-}
-.member-avatar:nth-child(4) {
-    background-color: #93C5FD;
+
+.member-avatar + .member-avatar{
+    margin-left: -8px;
 }
 
 .modal {
@@ -380,7 +422,8 @@
     margin: 0;
 }
 
-#close-modal-button{
+#close-modal-button,
+#close-delete-modal-button{
     background: none;
     border: none;
     font-size: 28px;
@@ -388,7 +431,8 @@
     cursor: pointer;
 }
 
-#close-modal-button:hover{
+#close-modal-button:hover,
+#close-delete-modal-button:hover{
     color: #DC2626;
 }
 
@@ -411,7 +455,8 @@
 }
 
 #create-project-form input,
-#create-project-form textarea{
+#create-project-form textarea,
+#create-project-form select{
     width: 100%;
     padding: 12px 15px;
     border: 1px solid #D5DCE7;
@@ -423,7 +468,8 @@
 }
 
 #create-project-form input:focus,
-#create-project-form textarea:focus {
+#create-project-form textarea:focus,
+#create-project-form select:focus {
     border-color: #173B72;
 }
 
@@ -440,7 +486,9 @@
 }
 
 #cancel-project-button,
-#submit-project-button{
+#submit-project-button,
+#cancel-delete-project-button,
+#confirm-delete-project-button{
     padding: 12px 20px;
     border-radius: 8px;
     font-size: 14px;
@@ -455,7 +503,17 @@
     border: 1px solid #D5DCE7;
 }
 
+#cancel-delete-project-button{
+    background-color: #F1F5F9;
+    color: #142B4D;
+    border: 1px solid #D5DCE7;
+}
+
 #cancel-project-button:hover {
+    background-color: #E2E8F0;
+}
+
+#cancel-delete-project-button:hover {
     background-color: #E2E8F0;
 }
 
@@ -465,8 +523,34 @@
     border: none;
 }
 
+#confirm-delete-project-button{
+    background-color: #DC2626;
+    color: white;
+    border: none;
+}
+
 #submit-project-button:hover {
     background-color: #0c162d;
+}
+
+#confirm-delete-project-button:hover {
+    background-color: #B91C1C;
+}
+
+.form-error {
+    margin: 0;
+    color: #B91C1C;
+    font-size: 14px;
+}
+
+.delete-project-modal > p:not(.form-error) {
+    color: #566780;
+    line-height: 1.5;
+}
+
+#project-status-group[hidden],
+.form-error[hidden] {
+    display: none;
 }
 
 @media (max-width: 1024px) {
