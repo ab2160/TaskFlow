@@ -15,7 +15,12 @@ const profileAvatarButton = document.getElementById("profile-avatar-button");
 const profileDropdown = document.getElementById("profile-dropdown");
 const logoutButton = document.getElementById("logout-button");
 
+const projectSearchInput = document.getElementById("project-search-input");
+const projectSearchResults = document.getElementById("project-search-results");
+
 const projectBoard = document.querySelector(".project-board");
+const closeDeleteModalButton = document.getElementById("close-delete-modal-button");
+const cancelDeleteModalButton = document.getElementById("cancel-delete-project-button");
 
 let editingProjectId = null;
 let deletingProjectId = null;
@@ -56,6 +61,75 @@ logoutButton.addEventListener("click", () => {
     logout();
     window.location.href = "login.html";
 });
+
+
+closeDeleteModalButton.addEventListener("click", () => {
+        deleteProjectModal.classList.remove("open");
+        deletingProjectId = null;
+    });
+
+
+
+cancelDeleteModalButton.addEventListener("click", () => {
+        deleteProjectModal.classList.remove("open");
+        deletingProjectId = null;
+    });
+
+
+deleteProjectModal.addEventListener("click", (e) => {
+    if (e.target === deleteProjectModal) {
+        deleteProjectModal.classList.remove("open");
+        deletingProjectId = null;
+    }
+});
+
+async function searchProjects(name) {
+    try {
+        const response = await fetch(
+            `${API_ENDPOINTS.projects}/search?name=${encodeURIComponent(name)}`,
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${getToken()}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error(`Failed to search projects: ${response.status}`);
+        }
+        const projects = await response.json();
+        projectSearchResults.innerHTML = "";
+        if (projects.length === 0) {
+            projectSearchResults.innerHTML =
+                `<p class="project-search-empty">No projects found</p>`;
+            projectSearchResults.hidden = false;
+            return;
+        }
+        projects.forEach(project => {
+            const link = document.createElement("a");
+            link.className = "project-search-result";
+            link.href = `task.html?projectId=${project.id}`;
+            link.textContent = project.name;
+            projectSearchResults.appendChild(link);
+        });
+
+        projectSearchResults.hidden = false;
+
+    } catch (error) {
+        console.error("Project search error:", error.message);
+    }
+}
+
+projectSearchInput.addEventListener("input", () =>{
+    const name = projectSearchInput.value.trim();
+    if(name === ""){
+        projectSearchResults.innerHTML="";
+        projectSearchResults.hidden = false;
+        return;
+    }
+    searchProjects(name);
+});    
 
 function getProjectColumn(status) {
     if (status == null) return null;
@@ -158,6 +232,7 @@ async function loadProjects() {
             }
         });
         if (!response.ok) {
+            window.location.href = "login.html";
             throw new Error(`Failed to load projects: ${response.status}`);
         }
         const projects = await response.json();
@@ -213,10 +288,13 @@ createProjectForm.addEventListener("submit", async (e) => {
     const isUpdate = editingProjectId !== null;
     const projectId = editingProjectId;
     const deadline = document.getElementById("project-deadline").value;
+    const now = new Date();
+    const currentTime = now.toTimeString().slice(0, 8);
+    
     const projectData = {
         name: document.getElementById("project-name").value.trim(),
         description: document.getElementById("project-description").value.trim(),
-        deadline: deadline ? `${deadline}T18:00:00` : null
+        deadline: deadline ? `${deadline}T${currentTime}` : null
     };
 
     if (isUpdate) {
@@ -239,27 +317,6 @@ createProjectForm.addEventListener("submit", async (e) => {
         submitButton.disabled = false;
         submitButton.textContent =
             editingProjectId === null ? "Create Project" : "Update Project";
-    }
-});
-
-document.getElementById("close-delete-modal-button")
-    .addEventListener("click", () => {
-        deleteProjectModal.classList.remove("open");
-        deletingProjectId = null;
-    });
-
-
-document.getElementById("cancel-delete-project-button")
-    .addEventListener("click", () => {
-        deleteProjectModal.classList.remove("open");
-        deletingProjectId = null;
-    });
-
-
-deleteProjectModal.addEventListener("click", (e) => {
-    if (e.target === deleteProjectModal) {
-        deleteProjectModal.classList.remove("open");
-        deletingProjectId = null;
     }
 });
 

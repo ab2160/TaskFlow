@@ -11,7 +11,6 @@ import java.util.Optional;
 
 @Repository
 public interface InvitationRepository extends JpaRepository<Invitation, Long> {
-    Optional<Invitation> findByToken(String token);
     List<Invitation> findByInviteeEmail(String inviteeEmail);
     Optional<Invitation> findByProjectAndInviteeEmailAndStatus(Project project, String inviteeEmail, InvitationStatus status);
 

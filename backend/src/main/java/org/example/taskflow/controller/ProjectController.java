@@ -2,6 +2,8 @@ package org.example.taskflow.controller;
 
 import jakarta.validation.Valid;
 import org.example.taskflow.entity.Project;
+import org.example.taskflow.entity.User;
+import org.example.taskflow.service.InvitationService;
 import org.example.taskflow.service.ProjectService;
 import org.example.taskflow.dto.ProjectRequest;
 import org.springframework.http.ResponseEntity;
@@ -13,9 +15,11 @@ import java.util.Optional;
 @RequestMapping("/api/projects")
 public class ProjectController {
     private final ProjectService service;
+    private final InvitationService invitationService;
 
-    public ProjectController(ProjectService service) {
+    public ProjectController(ProjectService service, InvitationService invitationService) {
         this.service = service;
+        this.invitationService = invitationService;
     }
     @PostMapping
     public ResponseEntity<Project> createProject(@Valid @RequestBody ProjectRequest request){
@@ -24,6 +28,17 @@ public class ProjectController {
     @GetMapping
     public ResponseEntity<List<Project>> getMyProjects(){
         return ResponseEntity.ok(service.getMyProjects());
+    }
+    @GetMapping("/search")
+    public ResponseEntity<List<Project>> searchProjects(
+            @RequestParam String name) {
+        return ResponseEntity.ok(service.searchProjects(name));
+    }
+    @GetMapping("/{projectId}/users/search")
+    public ResponseEntity<List<User>> searchUsers(@PathVariable Long projectId, @RequestParam String username) {
+        return ResponseEntity.ok(
+                invitationService.searchUsers(projectId, username)
+        );
     }
     @GetMapping("/{id}")
     public ResponseEntity<Project> getProjectById(@PathVariable Long id){

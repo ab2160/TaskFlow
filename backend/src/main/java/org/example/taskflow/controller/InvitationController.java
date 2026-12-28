@@ -29,14 +29,14 @@ public class InvitationController {
         return ResponseEntity.ok(invitationService.getMyInvitations());
     }
 
-    @PostMapping("/invitations/accept/{token}")
-    public ResponseEntity<InvitationResponse> acceptInvitation(@PathVariable String token){
-        return ResponseEntity.ok(invitationService.acceptInvitation(token));
+    @PostMapping("/invitations/accept/{invitationId}")
+    public ResponseEntity<InvitationResponse> acceptInvitation(@PathVariable Long invitationId){
+        return ResponseEntity.ok(invitationService.acceptInvitation(invitationId));
     }
 
-    @PostMapping("/invitations/decline/{token}")
-    public ResponseEntity<InvitationResponse> declineInvitation(@PathVariable String token){
-        return ResponseEntity.ok(invitationService.declineInvitation(token));
+    @PostMapping("/invitations/decline/{invitationId}")
+    public ResponseEntity<InvitationResponse> declineInvitation(@PathVariable Long invitationId){
+        return ResponseEntity.ok(invitationService.declineInvitation(invitationId));
     }
 
 }

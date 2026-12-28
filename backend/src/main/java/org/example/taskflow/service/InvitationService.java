@@ -9,6 +9,7 @@ import org.example.taskflow.repository.ProjectMemberRepository;
 import org.example.taskflow.repository.ProjectRepository;
 import org.example.taskflow.repository.UserRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -62,7 +63,6 @@ public class InvitationService {
         invitation.setProject(project);
         invitation.setInviteeEmail(invitedUser.getEmail());
         invitation.setStatus(InvitationStatus.PENDING);
-        invitation.setToken(UUID.randomUUID().toString());
         invitation.setCreatedAt(LocalDateTime.now());
 
         return invitationRepository.save(invitation);
@@ -74,8 +74,8 @@ public class InvitationService {
     }
 
     @Transactional
-    public InvitationResponse acceptInvitation(String token){
-        Invitation invitation = invitationRepository.findByToken(token)
+    public InvitationResponse acceptInvitation(Long invitationId){
+        Invitation invitation = invitationRepository.findById(invitationId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Invitation not found"));
         User currentUser = getCurrentUser();
         if (!currentUser.getEmail().equals(invitation.getInviteeEmail())){
@@ -85,6 +85,10 @@ public class InvitationService {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invitation already processed");
         }
         Project project = invitation.getProject();
+        boolean alreadyMember = projectMemberRepository.existsByProjectAndUser(project, currentUser);
+        if(alreadyMember){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "You are already a project member");
+        }
         ProjectMember projectMember = new ProjectMember();
         projectMember.setId(new ProjectMemberId(project.getId(), currentUser.getId()));
         projectMember.setProject(project);
@@ -103,8 +107,8 @@ public class InvitationService {
         return response;
     }
 
-    public InvitationResponse declineInvitation(String token){
-        Invitation invitation = invitationRepository.findByToken(token)
+    public InvitationResponse declineInvitation(Long invitationId){
+        Invitation invitation = invitationRepository.findById(invitationId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Invitation not found"));
         User currentUser = getCurrentUser();
         if (!currentUser.getEmail().equals(invitation.getInviteeEmail())){
@@ -118,4 +122,24 @@ public class InvitationService {
 
         return new InvitationResponse("Invitation declined");
     }
+
+    public List<User> searchUsers(Long projectId, String username) {
+        User currentUser = getCurrentUser();
+        Project project = projectRepository.findById(projectId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Project not found"));
+        if (!project.getOwner().getId().equals(currentUser.getId())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the project owner can search users");
+        }
+        if (username == null || username.isBlank()) {
+            return List.of();
+        }
+        List<User> users = userRepository.findByUsernameStartingWithIgnoreCase(username.trim());
+        return users.stream().filter(user -> {
+            boolean isOwner = user.getId().equals(currentUser.getId());
+            boolean isMember = projectMemberRepository.existsByProjectAndUser(project, user);
+            boolean hasPendingInvitation = invitationRepository.findByProjectAndInviteeEmailAndStatus(project, user.getEmail(), InvitationStatus.PENDING).isPresent();
+            return !isOwner && !isMember && !hasPendingInvitation;
+        }).toList();
+    }
+
 }

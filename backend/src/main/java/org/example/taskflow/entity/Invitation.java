@@ -19,7 +19,6 @@ public class Invitation {
     private String inviteeEmail;
     @Enumerated(EnumType.STRING)
     private InvitationStatus status;
-    private String token;
     private LocalDateTime createdAt;
 
     public Long getId() {
@@ -52,14 +51,6 @@ public class Invitation {
 
     public void setStatus(InvitationStatus status) {
         this.status = status;
-    }
-
-    public String getToken() {
-        return token;
-    }
-
-    public void setToken(String token) {
-        this.token = token;
     }
 
     public LocalDateTime getCreatedAt() {

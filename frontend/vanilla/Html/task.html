@@ -23,8 +23,14 @@
             <nav class="navigation-links">
                 <a href="project.html" class="nav-link">Project</a>
                 <a href="myResources.html" class="resource-section">My Resources</a>
-                <button id="create-project-button" type="button">+ Create</button>
+                <a href="invitation.html">Invitation</a>
                 <button id="theme-toggle-button" aria-label="Toggle Theme">☼</button>
+                <div class="profile-container">
+                    <button id="profile-avatar-button" type="button" aria-label="Open Profile Menu"></button>
+                    <div class="profile-dropdown" id="profile-dropdown" hidden>
+                        <button id="logout-button" type="button">Log Out</button>
+                    </div>
+                </div>
                 <div class="hamburger">
                     <span style="font-size: 30px;" aria-label="Open navigation menu">☰</span>
                 </div>
@@ -46,6 +52,7 @@
 
         <div class="task-workspace">
             <section class="task-resource-panel">
+                <button id="resource-sidebar-toggle" type="button">◨</button>
                 <div class="panel-header">
                     <h2>Resources</h2>
                     <p>Project files and references</p>
@@ -392,42 +399,11 @@
             </section>
         </div>
 
-        <div class="modal" id="create-project">
-            <div class="create-project-modal" role="dialog">
-                <div class="modal-header">
-                    <h2 id="modal-title">Create Project</h2>
-                    <button id="close-modal-button" type="button">&times;</button>
-                </div>
-
-                <form id="create-project-form">
-                    <div class="form-group">
-                        <label for="project-name">Project Name</label>
-                        <input type="text" id="project-name" placeholder="Enter project name" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="project-description">Project Description</label>
-                        <textarea id="project-description" placeholder="Describe your project" rows="5"></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="project-deadline">Deadline</label>
-                        <input type="date" id="project-deadline">
-                    </div>
-
-                    <div class="modal-actions">
-                        <button id="cancel-project-button" type="button">Cancel</button>
-                        <button id="submit-project-button" type="submit">Create Project</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
         <div class="modal" id="create-task">
-            <div class="create-task-modal" role="dialog" >
+            <div class="create-task-modal" role="dialog">
                 <div class="modal-header">
                     <h2 id="create-task-modal-title">Create Task</h2>
-                    <button id="close-task-modal-button" type="button" >&times;</button>
+                    <button id="close-task-modal-button" type="button">&times;</button>
                 </div>
 
                 <form id="create-task-form">
@@ -437,7 +413,8 @@
                     </div>
                     <div class="form-group">
                         <label for="task-description-input">Task Description</label>
-                        <textarea id="task-description-input" placeholder="Describe what needs to be done" rows="4"></textarea>
+                        <textarea id="task-description-input" placeholder="Describe what needs to be done"
+                            rows="4"></textarea>
                     </div>
                     <div class="form-group">
                         <label for="task-priority-input">Priority</label>
@@ -466,8 +443,10 @@
             </div>
         </div>
 
+        <script src="../JS/api.js"></script>
+        <script src="../JS/auth.js"></script>
+        <script src="../JS/avatar.js"></script>
         <script src="../JS/navigation.js"></script>
-        <script src="../JS/project.js"></script>
         <script src="../JS/task.js"></script>
     </main>
 </body>

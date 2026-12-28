@@ -7,19 +7,57 @@ body {
     padding: 8px 10px;
 }
 
-#create-project-button {
-    padding: 10px 20px;
-    font-size: 16px;
-    font-weight: 100;
-    background-color: #0B1E4F;
+.profile-container{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#profile-avatar-button{
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid white;
     color: white;
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 300ms;
+}
+
+.profile-dropdown{
+    position: absolute;
+    top: 61px;
+    right: 0px;
+    min-width: 150px;
+    padding: 8px;
+    background-color: white;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.profile-dropdown.open {
+    display: block;
+}
+
+#logout-button{
+    width: 100%;
+    padding: 12px;
     border: none;
-    border-radius: 5px;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #DC2626;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
     cursor: pointer;
 }
 
-#create-project-button:hover {
-    background-color: #09173C;
+#logout-button:hover {
+    background-color: #FEE2E2;
 }
 
 #task-page {
@@ -82,13 +120,46 @@ body {
     display: grid;
     grid-template-columns: 260px 1fr 300px;
     gap: 24px;
+    transition: 300ms;
 }
 
 .task-resource-panel {
+    position: relative;
     background-color: #F5F7F9;
     border-radius: 12px;
     padding: 16px;
     min-width: 0;
+}
+
+#resource-sidebar-toggle{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    font-size: 22px;
+    color: #102456;
+    cursor: pointer;
+}
+
+#resource-sidebar-toggle:hover {
+    background-color: #E2E8F0;
+}
+
+.task-workspace.sidebar-collapsed {
+    grid-template-columns: 55px 1fr 350px;
+    transition: 300ms;
+}
+
+.task-workspace.sidebar-collapsed .task-resource-panel {
+    padding: 10px;
+}
+
+.task-workspace.sidebar-collapsed .task-resource-panel > :not(#resource-sidebar-toggle) {
+    display: none;
 }
 
 .task-management-panel {
@@ -974,6 +1045,9 @@ body {
 }
 
 @media (max-width: 1024px) {
+    #resource-sidebar-toggle{
+        display: none;
+    }
     .task-workspace { 
         grid-template-columns: 1fr; 
         gap: 20px; 

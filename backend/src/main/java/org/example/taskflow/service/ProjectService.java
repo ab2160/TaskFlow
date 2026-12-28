@@ -68,6 +68,19 @@ public class ProjectService {
         return new ArrayList<>(projects);
     }
 
+    public List<Project> searchProjects(String name) {
+        User currentUser = getCurrentUser();
+        if (name == null || name.isBlank()) {
+            return List.of();
+        }
+        List<Project> projects = repository.findByNameStartingWithIgnoreCase(name.trim());
+        return projects.stream().filter(project -> {
+                    boolean isOwner = project.getOwner().getId().equals(currentUser.getId());
+                    boolean isMember = projectMemberRepository.existsByProjectAndUser(project, currentUser);
+                    return isOwner || isMember;
+                }).toList();
+    }
+
 
     public Optional<Project> getProjectById(Long id) {
         Project project = repository.findById(id)
