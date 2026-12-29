@@ -41,22 +41,50 @@ public class MessageService {
                 .getName();
         return userRepository.findByEmail(email);
     }
-    public MessageResponse saveMessage(Long projectId, MessageRequest request){
-        User user = getCurrentUser();
+    public MessageResponse saveMessage(
+            Long projectId,
+            MessageRequest request,
+            String senderEmail
+    ) {
+
+        User user = userRepository.findByEmail(senderEmail);
+
+        if (user == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "User not found"
+            );
+        }
+
         Project project = projectRepository.findById(projectId)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Project not found"));
-        if (!project.getOwner().equals(user) &&
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND, "Project not found"
+                        )
+                );
+
+        if (!project.getOwner().getEmail().equals(user.getEmail()) &&
                 !projectMemberRepository.existsByProjectAndUser(project, user)) {
 
-            throw new ResponseStatusException(HttpStatus.FORBIDDEN,"You are not a member of this project");
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You are not a member of this project"
+            );
         }
+
         Message message = new Message();
         message.setContent(request.getContent());
         message.setProject(project);
         message.setSender(user);
         message.setSentAt(LocalDateTime.now());
+
         Message savedMessage = messageRepository.save(message);
-        return new MessageResponse(savedMessage.getContent(), savedMessage.getId(), savedMessage.getSender().getEmail(),savedMessage.getSentAt());
+
+        return new MessageResponse(
+                savedMessage.getContent(),
+                savedMessage.getId(),
+                savedMessage.getSender().getEmail(),
+                savedMessage.getSentAt()
+        );
     }
     public List<MessageResponse> retrieveMessages(Long projectId){
         User user = getCurrentUser();
