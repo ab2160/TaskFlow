@@ -15,6 +15,7 @@ async function register(registerData) {
         });
 
         if (!response.ok) {
+            console.log(await response.text())
             alert("Email already exist.");
             return;
         }
