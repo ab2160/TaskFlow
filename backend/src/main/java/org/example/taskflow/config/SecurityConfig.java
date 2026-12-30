@@ -33,8 +33,11 @@ public class SecurityConfig {
                         session -> session.sessionCreationPolicy
                                 (SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/register",
-                                "/api/auth/login").permitAll().anyRequest().authenticated())
+                        .requestMatchers(
+                                "/api/auth/register",
+                                "/api/auth/login",
+                                "/ws",
+                                "/ws/**").permitAll().anyRequest().authenticated())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
