@@ -39,365 +39,384 @@
     </header>
 
     <main id="task-page">
-        <section class="task-project-header">
-            <a href="project.html" class="back-to-projects">← Back to Projects</a>
-            <div class="task-project-information">
-                <h1 id="current-project-name">TaskFlow Mobile App</h1>
-                <span id="project-status" class="project-status-badge">Planned</span>
+        <!-- Toggle button moved OUTSIDE the sidebar so transform never hides it -->
+        <button id="resource-sidebar-toggle" type="button" aria-expanded="false" aria-controls="resource-sidebar" aria-label="Toggle resources sidebar">◨</button>
+
+        <!-- Backdrop overlay behind the sidebar -->
+        <div class="resource-backdrop" id="resource-backdrop" hidden></div>
+
+        <!-- Two top-level divs: one for sidebar (out of flow overlay), one for main content -->
+        <div class="page-layout">
+            <div class="sidebar-container" id="sidebar-container">
+                <aside class="task-resource-panel" id="resource-sidebar" aria-label="Resources sidebar">
+                    <div class="panel-header sidebar-header">
+                        <div>
+                            <h2>Resources</h2>
+                            <p>Project files and references</p>
+                        </div>
+                        <button id="close-sidebar-button" type="button" aria-label="Close resources sidebar">&times;</button>
+                    </div>
+                    <button id="upload-resource-button" type="button">⤒ Upload</button>
+                    <div class="resource-upload-area">
+                        <p>Drag and drop files here</p>
+                        <span>PDF, images or ZIP</span>
+                        <input type="file" id="resource-file-input" hidden>
+                    </div>
+                    <div class="resource-list-header">
+                        <h3>Files</h3>
+                        <span class="resource-count">4 files</span>
+                    </div>
+                    <div class="task-resource-list" id="task-resource-list">
+                        <article class="task-resource-card">
+                            <div class="task-resource-information">
+                                <h4 class="task-resource-name">Project Brief.pdf</h4>
+                                <p class="task-resource-size">PDF - 1.2 MB</p>
+                                <p class="task-resource-uploader">Beka</p>
+                                <span class="task-resource-date">Dec 7, 2026</span>
+                            </div>
+
+                            <div class="task-resource-actions">
+                                <button class="download-resource-button" type="button"
+                                    aria-label="Download button">⤓</button>
+                                <button class="delete-resource-button" type="button" aria-label="Delete button">🗑︎</button>
+                            </div>
+                        </article>
+
+                        <article class="task-resource-card">
+                            <div class="task-resource-information">
+                                <h4 class="task-resource-name">UI Kit.fig</h4>
+                                <p class="task-resource-size">FIG - 8.4 MB</p>
+                                <p class="task-resource-uploader">Kalab</p>
+                                <span class="task-resource-date">Dec 8, 2026</span>
+                            </div>
+
+                            <div class="task-resource-actions">
+                                <button class="download-resource-button" type="button">⤓</button>
+                                <button class="delete-resource-button" type="button">🗑︎</button>
+                            </div>
+                        </article>
+                    </div>
+                </aside>
             </div>
-            <p id="current-project-description">
-                A mobile version of TaskFlow web application.
-            </p>
-        </section>
 
-        <div class="task-workspace">
-            <section class="task-resource-panel">
-                <button id="resource-sidebar-toggle" type="button">◨</button>
-                <div class="panel-header">
-                    <h2>Resources</h2>
-                    <p>Project files and references</p>
-                </div>
-                <button id="upload-resource-button" type="button">⤒ Upload</button>
-                <div class="resource-upload-area">
-                    <p>Drag and drop files here</p>
-                    <span>PDF, images or ZIP</span>
-                    <input type="file" id="resource-file-input" hidden>
-                </div>
-                <div class="resource-list-header">
-                    <h3>Files</h3>
-                    <span class="resource-count">4 files</span>
-                </div>
-                <div class="task-resource-list" id="task-resource-list">
-                    <article class="task-resource-card">
-                        <div class="task-resource-information">
-                            <h4 class="task-resource-name">Project Brief.pdf</h4>
-                            <p class="task-resource-size">PDF - 1.2 MB</p>
-                            <p class="task-resource-uploader">Beka</p>
-                            <span class="task-resource-date">Dec 7, 2026</span>
-                        </div>
-
-                        <div class="task-resource-actions">
-                            <button class="download-resource-button" type="button"
-                                aria-label="Download button">⤓</button>
-                            <button class="delete-resource-button" type="button" aria-label="Delete button">🗑︎</button>
-                        </div>
-                    </article>
-
-                    <article class="task-resource-card">
-                        <div class="task-resource-information">
-                            <h4 class="task-resource-name">UI Kit.fig</h4>
-                            <p class="task-resource-size">FIG - 8.4 MB</p>
-                            <p class="task-resource-uploader">Kalab</p>
-                            <span class="task-resource-date">Dec 8, 2026</span>
-                        </div>
-
-                        <div class="task-resource-actions">
-                            <button class="download-resource-button" type="button">⤓</button>
-                            <button class="delete-resource-button" type="button">🗑︎</button>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section class="task-management-panel">
-                <div class="task-management-header">
-                    <div>
-                        <h2>Tasks</h2>
-                        <p>Drag a task between sections to update its status.</p>
+            <div class="main-container">
+                <section class="task-project-header">
+                    <a href="project.html" class="back-to-projects">← Back to Projects</a>
+                    <div class="task-project-information">
+                        <h1 id="current-project-name">TaskFlow Mobile App</h1>
+                        <span id="project-status" class="project-status-badge">Planned</span>
                     </div>
-                    <button id="create-task-button" type="button">+ New Task</button>
-                </div>
-
-                <div class="project-progress-container">
-                    <div class="progress-information">
-                        <span>Project progress</span>
-                        <div class="progress-information-right">
-                            <p class="progress-summary">3 of 8 tasks complete</p>
-                            <span class="dot">.</span>
-                            <span id="progress-percentage">38%</span>
-                        </div>
-                    </div>
-                    <progress id="project-progress" value="3" max="8"></progress>
-                </div>
-
-                <section class="task-status-todo-section">
-                    <div class="task-status-header">
-                        <h3 class="todo-status">
-                            To Do
-                            <span class="task-count">2</span>
-                        </h3>
-                    </div>
-
-                    <div class="task-list" id="todo-task-list">
-                        <article class="task-card" data-task-id="1">
-                            <div class="task-card-header">
-                                <span class="task-drag-handle">⠿</span>
-                                <div class="task-information">
-                                    <h4 class="task-title">Add notification preferences</h4>
-                                    <p class="task-description">Let members choose which alerts they receive.</p>
-                                </div>
-                                <select class="task-priority">
-                                    <option value="LOW">Low</option>
-                                    <option value="MEDIUM" selected>Medium</option>
-                                    <option value="HIGH">High</option>
-                                    <option value="URGENT">Urgent</option>
-                                </select>
-                            </div>
-
-                            <div class="task-metadata">
-                                <span class="task-deadline">📆︎ Dec 18</span>
-                                <span class="member-avatar">K</span>
-                                <span class="task-assignee">Kalab</span>
-                            </div>
-
-                            <div class="task-steps-container">
-                                <div class="task-steps-header">
-                                    <span class="task-step-progress">0/2 steps</span>
-                                </div>
-                                <ul class="task-steps-list">
-                                    <li class="task-step">
-                                        <label>
-                                            <input type="checkbox">
-                                            <span>Design notification settings</span>
-                                        </label>
-                                    </li>
-                                    <li class="task-step">
-                                        <label>
-                                            <input type="checkbox">
-                                            <span>Implement preferences API</span>
-                                        </label>
-                                    </li>
-                                </ul>
-                                <button class="add-task-step-button" type="button">+ Add Step</button>
-                            </div>
-                        </article>
-
-                        <article class="task-card" data-task-id="2">
-                            <div class="task-card-header">
-                                <span class="task-drag-handle">⠿</span>
-                                <div class="task-information">
-                                    <h4 class="task-title">Write App Store copy</h4>
-                                    <p class="task-description">Prepare the description and screenshot captions.</p>
-                                </div>
-                                <select class="task-priority">
-                                    <option value="LOW">Low</option>
-                                    <option value="MEDIUM" selected>Medium</option>
-                                    <option value="HIGH">High</option>
-                                    <option value="URGENT">Urgent</option>
-                                </select>
-                            </div>
-
-                            <div class="task-metadata">
-                                <span class="task-deadline">📆︎ Dec 20</span>
-                                <span class="member-avatar">B</span>
-                                <span class="task-assignee">Beka</span>
-                            </div>
-
-                            <div class="task-steps-container">
-                                <div class="task-steps-header">
-                                    <span class="task-step-progress"></span>
-                                </div>
-                                <ul class="task-steps-list"></ul>
-                                <button class="add-task-step-button" type="button">+ Add Step</button>
-                            </div>
-                        </article>
-                    </div>
+                    <p id="current-project-description">
+                        A mobile version of TaskFlow web application.
+                    </p>
                 </section>
 
-                <section class="task-status-in-progress-section">
-                    <div class="task-status-header">
-                        <h3 class="todo-status">
-                            In Progress
-                            <span class="task-count">3</span>
-                        </h3>
+                <section class="task-management-panel">
+                    <div class="task-management-header">
+                        <div>
+                            <h2>Tasks</h2>
+                            <p>Drag a task between sections to update its status.</p>
+                        </div>
+                        <button id="create-task-button" type="button">+ New Task</button>
                     </div>
 
-                    <div class="task-list" id="in-progress-task-list">
-                        <article class="task-card" data-task-id="3">
-                            <div class="task-card-header">
-                                <span class="task-drag-handle">⠿</span>
-                                <div class="task-information">
-                                    <h4 class="task-title">Design onboarding screens</h4>
-                                    <p class="task-description">Create welcome, sign-in and first-run screens.</p>
-                                </div>
-                                <select class="task-priority">
-                                    <option value="LOW">Low</option>
-                                    <option value="MEDIUM" selected>Medium</option>
-                                    <option value="HIGH">High</option>
-                                    <option value="URGENT">Urgent</option>
-                                </select>
+                    <div class="project-progress-container">
+                        <div class="progress-information">
+                            <span>Project progress</span>
+                            <div class="progress-information-right">
+                                <p class="progress-summary">3 of 8 tasks complete</p>
+                                <span class="dot">.</span>
+                                <span id="progress-percentage">38%</span>
                             </div>
-
-                            <div class="task-metadata">
-                                <span class="task-deadline">📆︎ Dec 12</span>
-                                <span class="member-avatar">A</span>
-                                <span class="task-assignee">Abreham</span>
-                            </div>
-
-                            <div class="task-steps-container">
-                                <div class="task-steps-header">
-                                    <span class="task-step-progress">2/4 steps</span>
-                                </div>
-                                <ul class="task-steps-list">
-                                    <li class="task-step">
-                                        <label>
-                                            <input type="checkbox" checked>
-                                            <span>Map the first-run journey</span>
-                                        </label>
-                                    </li>
-                                    <li class="task-step">
-                                        <label>
-                                            <input type="checkbox" checked>
-                                            <span>Draft onboarding wireframes</span>
-                                        </label>
-                                    </li>
-                                    <li class="task-step">
-                                        <label>
-                                            <input type="checkbox">
-                                            <span>Design welcome and sign-in screens</span>
-                                        </label>
-                                    </li>
-                                    <li class="task-step">
-                                        <label>
-                                            <input type="checkbox">
-                                            <span>Review accessibility with QA</span>
-                                        </label>
-                                    </li>
-                                </ul>
-                                <button class="add-task-step-button" type="button">+ Add Step</button>
-                            </div>
-                        </article>
+                        </div>
+                        <progress id="project-progress" value="3" max="8"></progress>
                     </div>
+
+                    <section class="task-status-todo-section">
+                        <div class="task-status-header">
+                            <h3 class="todo-status">
+                                To Do
+                                <span class="task-count">2</span>
+                            </h3>
+                        </div>
+
+                        <div class="task-list" id="todo-task-list">
+                            <article class="task-card" data-task-id="1">
+                                <div class="task-card-header">
+                                    <span class="task-drag-handle">⠿</span>
+                                    <div class="task-information">
+                                        <h4 class="task-title">Add notification preferences</h4>
+                                        <p class="task-description">Let members choose which alerts they receive.</p>
+                                    </div>
+                                    <select class="task-priority">
+                                        <option value="LOW">Low</option>
+                                        <option value="MEDIUM" selected>Medium</option>
+                                        <option value="HIGH">High</option>
+                                        <option value="URGENT">Urgent</option>
+                                    </select>
+                                </div>
+
+                                <div class="task-metadata">
+                                    <span class="task-deadline">📆︎ Dec 18</span>
+                                    <span class="member-avatar">K</span>
+                                    <span class="task-assignee">Kalab</span>
+                                </div>
+
+                                <div class="task-steps-container">
+                                    <div class="task-steps-header">
+                                        <span class="task-step-progress">0/2 steps</span>
+                                    </div>
+                                    <ul class="task-steps-list">
+                                        <li class="task-step">
+                                            <label>
+                                                <input type="checkbox">
+                                                <span>Design notification settings</span>
+                                            </label>
+                                        </li>
+                                        <li class="task-step">
+                                            <label>
+                                                <input type="checkbox">
+                                                <span>Implement preferences API</span>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                    <button class="add-task-step-button" type="button">+ Add Step</button>
+                                </div>
+                            </article>
+
+                            <article class="task-card" data-task-id="2">
+                                <div class="task-card-header">
+                                    <span class="task-drag-handle">⠿</span>
+                                    <div class="task-information">
+                                        <h4 class="task-title">Write App Store copy</h4>
+                                        <p class="task-description">Prepare the description and screenshot captions.</p>
+                                    </div>
+                                    <select class="task-priority">
+                                        <option value="LOW">Low</option>
+                                        <option value="MEDIUM" selected>Medium</option>
+                                        <option value="HIGH">High</option>
+                                        <option value="URGENT">Urgent</option>
+                                    </select>
+                                </div>
+
+                                <div class="task-metadata">
+                                    <span class="task-deadline">📆︎ Dec 20</span>
+                                    <span class="member-avatar">B</span>
+                                    <span class="task-assignee">Beka</span>
+                                </div>
+
+                                <div class="task-steps-container">
+                                    <div class="task-steps-header">
+                                        <span class="task-step-progress"></span>
+                                    </div>
+                                    <ul class="task-steps-list"></ul>
+                                    <button class="add-task-step-button" type="button">+ Add Step</button>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="task-status-in-progress-section">
+                        <div class="task-status-header">
+                            <h3 class="todo-status">
+                                In Progress
+                                <span class="task-count">3</span>
+                            </h3>
+                        </div>
+
+                        <div class="task-list" id="in-progress-task-list">
+                            <article class="task-card" data-task-id="3">
+                                <div class="task-card-header">
+                                    <span class="task-drag-handle">⠿</span>
+                                    <div class="task-information">
+                                        <h4 class="task-title">Design onboarding screens</h4>
+                                        <p class="task-description">Create welcome, sign-in and first-run screens.</p>
+                                    </div>
+                                    <select class="task-priority">
+                                        <option value="LOW">Low</option>
+                                        <option value="MEDIUM" selected>Medium</option>
+                                        <option value="HIGH">High</option>
+                                        <option value="URGENT">Urgent</option>
+                                    </select>
+                                </div>
+
+                                <div class="task-metadata">
+                                    <span class="task-deadline">📆︎ Dec 12</span>
+                                    <span class="member-avatar">A</span>
+                                    <span class="task-assignee">Abreham</span>
+                                </div>
+
+                                <div class="task-steps-container">
+                                    <div class="task-steps-header">
+                                        <span class="task-step-progress">2/4 steps</span>
+                                    </div>
+                                    <ul class="task-steps-list">
+                                        <li class="task-step">
+                                            <label>
+                                                <input type="checkbox" checked>
+                                                <span>Map the first-run journey</span>
+                                            </label>
+                                        </li>
+                                        <li class="task-step">
+                                            <label>
+                                                <input type="checkbox" checked>
+                                                <span>Draft onboarding wireframes</span>
+                                            </label>
+                                        </li>
+                                        <li class="task-step">
+                                            <label>
+                                                <input type="checkbox">
+                                                <span>Design welcome and sign-in screens</span>
+                                            </label>
+                                        </li>
+                                        <li class="task-step">
+                                            <label>
+                                                <input type="checkbox">
+                                                <span>Review accessibility with QA</span>
+                                            </label>
+                                        </li>
+                                    </ul>
+                                    <button class="add-task-step-button" type="button">+ Add Step</button>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="task-status-done-section">
+                        <div class="task-status-header">
+                            <h3 class="todo-status">
+                                Done
+                                <span class="task-count">3</span>
+                            </h3>
+                        </div>
+
+                        <div class="task-list" id="done-task-list">
+                            <article class="task-card" data-task-id="4">
+                                <div class="task-card-header">
+                                    <span class="task-drag-handle">⠿</span>
+                                    <div class="task-information">
+                                        <h4 class="task-title">Define the MVP scope</h4>
+                                        <p class="task-description">Agree on launch features and success criteria.</p>
+                                    </div>
+                                    <select class="task-priority">
+                                        <option value="LOW">Low</option>
+                                        <option value="MEDIUM" selected>Medium</option>
+                                        <option value="HIGH">High</option>
+                                        <option value="URGENT">Urgent</option>
+                                    </select>
+                                </div>
+
+                                <div class="task-metadata">
+                                    <span class="task-deadline">📆︎ Dec 7</span>
+                                    <span class="member-avatar">B</span>
+                                    <span class="task-assignee">Beka</span>
+                                </div>
+
+                                <div class="task-steps-container">
+                                    <div class="task-steps-header">
+                                        <span class="task-step-progress">Completed</span>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
                 </section>
+            </div>
+        </div>
 
-                <section class="task-status-done-section">
-                    <div class="task-status-header">
-                        <h3 class="todo-status">
-                            Done
-                            <span class="task-count">3</span>
-                        </h3>
-                    </div>
-
-                    <div class="task-list" id="done-task-list">
-                        <article class="task-card" data-task-id="4">
-                            <div class="task-card-header">
-                                <span class="task-drag-handle">⠿</span>
-                                <div class="task-information">
-                                    <h4 class="task-title">Define the MVP scope</h4>
-                                    <p class="task-description">Agree on launch features and success criteria.</p>
-                                </div>
-                                <select class="task-priority">
-                                    <option value="LOW">Low</option>
-                                    <option value="MEDIUM" selected>Medium</option>
-                                    <option value="HIGH">High</option>
-                                    <option value="URGENT">Urgent</option>
-                                </select>
-                            </div>
-
-                            <div class="task-metadata">
-                                <span class="task-deadline">📆︎ Dec 7</span>
-                                <span class="member-avatar">B</span>
-                                <span class="task-assignee">Beka</span>
-                            </div>
-
-                            <div class="task-steps-container">
-                                <div class="task-steps-header">
-                                    <span class="task-step-progress">Completed</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </section>
-            </section>
-
-            <section class="team-chat-panel">
-                <div class="panel-header">
+        <!-- Hidden by default on ALL screens; opens full-screen when chat bubble is clicked -->
+        <section class="team-chat-panel" id="team-chat-panel" aria-label="Team chat">
+            <div class="panel-header chat-panel-header">
+                <div>
                     <h2>Team Chat</h2>
                     <p>Keep the project conversation here</p>
                 </div>
+                <button id="close-chat-fullscreen-button" type="button" aria-label="Close full-screen chat">&times;</button>
+            </div>
 
-                <div class="chat-members-container">
-                    <div class="chat-member-summary">
-                        <span class="chat-member-avatar">A</span>
-                        <span class="chat-member-avatar">B</span>
-                        <span class="chat-member-avatar">K</span>
-                        <span class="chat-member-avatar">P</span>
-                        <span id="chat-member-count">4 members</span>
+            <div class="chat-members-container">
+                <div class="chat-member-summary">
+                    <span class="chat-member-avatar">A</span>
+                    <span class="chat-member-avatar">B</span>
+                    <span class="chat-member-avatar">K</span>
+                    <span class="chat-member-avatar">P</span>
+                    <span id="chat-member-count">4 members</span>
+                </div>
+
+                <div class="chat-member-list">
+                    <div class="chat-member">
+                        <strong>Abreham</strong>
+                        <span>Project Member</span>
                     </div>
+                    <div class="chat-member">
+                        <strong>Beka</strong>
+                        <span>Project Member</span>
+                    </div>
+                    <div class="chat-member">
+                        <strong>Kalab</strong>
+                        <span>Project Member</span>
+                    </div>
+                    <div class="chat-member">
+                        <strong>Paulos</strong>
+                        <span>Project Member</span>
+                    </div>
+                </div>
+            </div>
 
-                    <div class="chat-member-list">
-                        <div class="chat-member">
-                            <strong>Abreham</strong>
-                            <span>Project Member</span>
+            <div class="chat-messages" id="chat-messages">
+                <div class="chat-date-divider">
+                    Today - Dec 9
+                </div>
+
+                <div class="chat-received-message">
+                    <div class="message-avatar">B</div>
+                    <div class="message-content">
+                        <div class="message-information">
+                            <span class="message-sender">Beka</span>
+                            <time class="message-time">9:41 AM</time>
                         </div>
-                        <div class="chat-member">
-                            <strong>Beka</strong>
-                            <span>Project Member</span>
-                        </div>
-                        <div class="chat-member">
-                            <strong>Kalab</strong>
-                            <span>Project Member</span>
-                        </div>
-                        <div class="chat-member">
-                            <strong>Paulos</strong>
-                            <span>Project Member</span>
-                        </div>
+                        <p class="message-text">
+                            The project brief is ready to review.
+                            I added it to Resources.
+                        </p>
                     </div>
                 </div>
 
-                <div class="chat-messages" id="chat-messages">
-                    <div class="chat-date-divider">
-                        Today - Dec 9
-                    </div>
-
-                    <div class="chat-received-message">
-                        <div class="message-avatar">B</div>
-                        <div class="message-content">
-                            <div class="message-information">
-                                <span class="message-sender">Beka</span>
-                                <time class="message-time">9:41 AM</time>
-                            </div>
-                            <p class="message-text">
-                                The project brief is ready to review.
-                                I added it to Resources.
-                            </p>
+                <div class="chat-received-message">
+                    <div class="message-avatar">K</div>
+                    <div class="message-content">
+                        <div class="message-information">
+                            <span class="message-sender">Kalab</span>
+                            <time class="message-time">9:54 AM</time>
                         </div>
-                    </div>
-
-                    <div class="chat-received-message">
-                        <div class="message-avatar">K</div>
-                        <div class="message-content">
-                            <div class="message-information">
-                                <span class="message-sender">Kalab</span>
-                                <time class="message-time">9:54 AM</time>
-                            </div>
-                            <p class="message-text">
-                                Auth endpoints are ready for
-                                the mobile build.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="chat-received-message">
-                        <div class="message-content-sent">
-                            <div class="message-information">
-                                <span class="message-sender">You</span>
-                                <time class="message-time">10:03 AM</time>
-                            </div>
-                            <p class="message-text">
-                                Thanks! I'll update the onboarding
-                                screens today.
-                            </p>
-                        </div>
+                        <p class="message-text">
+                            Auth endpoints are ready for
+                            the mobile build.
+                        </p>
                     </div>
                 </div>
 
-                <form id="chat-form">
-                    <input type="text" id="chat-message-input" placeholder="write a message...">
-                    <button id="send-message-button" type="submit" aria-label="Send message">➢</button>
-                </form>
-            </section>
-        </div>
+                <div class="chat-received-message">
+                    <div class="message-content-sent">
+                        <div class="message-information">
+                            <span class="message-sender">You</span>
+                            <time class="message-time">10:03 AM</time>
+                        </div>
+                        <p class="message-text">
+                            Thanks! I'll update the onboarding
+                            screens today.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <form id="chat-form">
+                <input type="text" id="chat-message-input" placeholder="write a message...">
+                <button id="send-message-button" type="submit" aria-label="Send message">➢</button>
+            </form>
+        </section>
+
+        <button id="chat-bubble-button" type="button" aria-label="Open Team Chat" aria-expanded="false">💬</button>
 
         <div class="modal" id="create-task">
             <div class="create-task-modal" role="dialog">

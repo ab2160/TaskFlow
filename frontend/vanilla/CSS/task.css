@@ -7,13 +7,13 @@ body {
     padding: 8px 10px;
 }
 
-.profile-container{
+.profile-container {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-#profile-avatar-button{
+#profile-avatar-button {
     width: 42px;
     height: 42px;
     border-radius: 50%;
@@ -27,7 +27,7 @@ body {
     transition: 300ms;
 }
 
-.profile-dropdown{
+.profile-dropdown {
     position: absolute;
     top: 61px;
     right: 0px;
@@ -43,7 +43,7 @@ body {
     display: block;
 }
 
-#logout-button{
+#logout-button {
     width: 100%;
     padding: 12px;
     border: none;
@@ -64,7 +64,102 @@ body {
     width: 92%;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 30px 0px 60px;
+    padding: 20px 0px 80px;
+}
+
+/* Two-div layout: main fills normal flow, sidebar is fixed overlay out of flow */
+.page-layout {
+    width: 100%;
+}
+
+.main-container {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Sidebar is completely removed from normal document flow */
+.sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(300px, 85vw);
+    z-index: 950;
+    transform: translateX(-100%);
+    transition: transform 260ms ease;
+    pointer-events: none;
+}
+
+.sidebar-container.open {
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.task-resource-panel {
+    height: 100%;
+    background-color: #F5F7F9;
+    padding: 20px 16px;
+    overflow-y: auto;
+    box-shadow: 8px 0 28px rgba(15, 23, 42, 0.16);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+#close-sidebar-button {
+    background: #E2E8F0;
+    color: #142B4D;
+    border: none;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+#close-sidebar-button:hover {
+    background-color: #CBD5E1;
+}
+
+/* Top-left toggle: never overlaps navbar, sticks cleanly below top edge on scroll */
+#resource-sidebar-toggle {
+    position: sticky;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: 0;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: none;
+    background-color: #0B1E4F;
+    color: #FFFFFF;
+    font-size: 22px;
+    box-shadow: 0 8px 20px rgba(11, 30, 79, 0.22);
+    cursor: pointer;
+    z-index: 920;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 200ms ease, background-color 200ms ease;
+}
+
+#resource-sidebar-toggle:hover {
+    background-color: #10296a;
+    transform: translateY(-1px);
+}
+
+.resource-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 940;
 }
 
 .task-project-header {
@@ -91,6 +186,7 @@ body {
     align-items: center;
     gap: 15px;
     margin-bottom: 10px;
+    flex-wrap: wrap;
 }
 
 #current-project-name {
@@ -116,65 +212,8 @@ body {
     margin: 0;
 }
 
-.task-workspace {
-    display: grid;
-    grid-template-columns: 260px 1fr 300px;
-    gap: 24px;
-    transition: 300ms;
-}
-
-.task-resource-panel {
-    position: relative;
-    background-color: #F5F7F9;
-    border-radius: 12px;
-    padding: 16px;
-    min-width: 0;
-}
-
-#resource-sidebar-toggle{
-    position: absolute;
-    top: 15px;
-    right: 15px;
-    width: 30px;
-    height: 30px;
-    background-color: transparent;
-    border: none;
-    border-radius: 6px;
-    font-size: 22px;
-    color: #102456;
-    cursor: pointer;
-}
-
-#resource-sidebar-toggle:hover {
-    background-color: #E2E8F0;
-}
-
-.task-workspace.sidebar-collapsed {
-    grid-template-columns: 55px 1fr 350px;
-    transition: 300ms;
-}
-
-.task-workspace.sidebar-collapsed .task-resource-panel {
-    padding: 10px;
-}
-
-.task-workspace.sidebar-collapsed .task-resource-panel > :not(#resource-sidebar-toggle) {
-    display: none;
-}
-
 .task-management-panel {
     min-width: 0;
-}
-
-.team-chat-panel {
-    background-color: #F5F7F9;
-    border-radius: 12px;
-    padding: 16px;
-    min-width: 0;
-}
-
-.task-resource-panel .panel-header {
-    margin-bottom: 14px;
 }
 
 .task-resource-panel .panel-header h2 {
@@ -414,13 +453,11 @@ body {
     overflow: hidden;
 }
 
-/* firefox browser */
 #project-progress::-moz-progress-bar {
     background-color: #0F2050;
     border-radius: 10px;
 }
 
-/* chrome browser */
 #project-progress::-webkit-progress-bar {
     background-color: #E2E8F0;
     border-radius: 10px;
@@ -674,8 +711,49 @@ body {
     border-color: #E2E8F0;
 }
 
-.team-chat-panel .panel-header {
+/* Chat panel is HIDDEN on ALL screens until the bubble is clicked */
+.team-chat-panel {
+    display: none;
+    background-color: #F5F7F9;
+    padding: 20px;
+    min-width: 0;
+}
+
+.team-chat-panel.fullscreen {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    border-radius: 0;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.chat-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
     margin-bottom: 15px;
+}
+
+#close-chat-fullscreen-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #E2E8F0;
+    color: #142B4D;
+    border: none;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
 }
 
 .team-chat-panel .panel-header h2 {
@@ -715,7 +793,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-
     border: 2px solid white;
     margin-left: -7px;
 }
@@ -789,7 +866,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    max-height: 450px;
+    flex: 1;
     overflow-y: auto;
     padding: 5px 3px 15px;
 }
@@ -840,7 +917,7 @@ body {
     min-width: 0;
 }
 
-.message-content-sent{
+.message-content-sent {
     background-color: #9ab4f885;
     border: 1px solid #E2E8F0;
     border-radius: 10px;
@@ -902,6 +979,31 @@ body {
     color: #566780;
 }
 
+#chat-bubble-button {
+    position: fixed;
+    right: 20px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background-color: #0B1E4F;
+    color: #FFFFFF;
+    font-size: 24px;
+    box-shadow: 0 12px 28px rgba(11, 30, 79, 0.28);
+    cursor: pointer;
+    z-index: 920;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 200ms ease, background-color 200ms ease;
+}
+
+#chat-bubble-button:hover {
+    background-color: #10296a;
+    transform: translateY(-2px);
+}
+
 #create-task {
     display: none;
 }
@@ -919,12 +1021,11 @@ body {
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
     max-height: 90vh;
     overflow-y: auto;
-    scrollbar-width: none;  /* firefox browser */
+    scrollbar-width: none;
 }
 
 .create-task-modal::-webkit-scrollbar {
     display: none;
-    /*chrome browser*/
 }
 
 .create-task-modal .modal-header {
@@ -974,7 +1075,7 @@ body {
 
 #create-task-form input,
 #create-task-form textarea,
-#create-task-form select{
+#create-task-form select {
     width: 100%;
     padding: 12px 15px;
     border: 1px solid #D5DCE7;
@@ -987,7 +1088,7 @@ body {
 
 #create-task-form input:focus,
 #create-task-form textarea:focus,
-#create-task-form section:focus {
+#create-task-form select:focus {
     border-color: #173B72;
 }
 
@@ -1007,7 +1108,7 @@ body {
     border-color: #94A3B8;
 }
 
-#create-task-form .modal-actions{
+#create-task-form .modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
@@ -1015,7 +1116,7 @@ body {
 }
 
 #cancel-task-button,
-#submit-task-button{
+#submit-task-button {
     padding: 12px 20px;
     border-radius: 8px;
     font-size: 14px;
@@ -1024,7 +1125,7 @@ body {
     transition: 300ms;
 }
 
-#cancel-task-button{
+#cancel-task-button {
     background-color: #F1F5F9;
     color: #142B4D;
     border: 1px solid #D5DCE7;
@@ -1034,7 +1135,7 @@ body {
     background-color: #E2E8F0;
 }
 
-#submit-task-button{
+#submit-task-button {
     background-color: #132347;
     color: white;
     border: none;
@@ -1045,18 +1146,25 @@ body {
 }
 
 @media (max-width: 1024px) {
-    #resource-sidebar-toggle{
-        display: none;
-    }
-    .task-workspace { 
-        grid-template-columns: 1fr; 
-        gap: 20px; 
-    }
-    .task-management-panel { 
-        order: -1; 
+    #task-page {
+        padding-top: 16px;
     }
 
-    #current-project-name { 
-        font-size: 30px; 
+    #current-project-name {
+        font-size: 28px;
+    }
+
+    #resource-sidebar-toggle {
+        position: static;
+        top: auto;
+        width: 42px;
+        height: 42px;
+    }
+
+    #chat-bubble-button {
+        right: 16px;
+        bottom: 20px;
+        width: 52px;
+        height: 52px;
     }
 }
