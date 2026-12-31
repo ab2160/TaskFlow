@@ -182,9 +182,26 @@
                 </div>
             </div>
         </div>
-
-
     </main>
+
+    <div class="invitation-notifications" id="invitation-notifications"></div>
+
+    <template id="invitation-notification-template">
+    <article class="invitation-notification">
+        <div class="invitation-notification-header">
+            <span class="invitation-icon">✉</span>
+            <div class="invitation-notification-title">
+                <h3>Project Invitation</h3>
+                <p>You have been invited to collaborate.</p>
+            </div>
+        </div>
+        <p class="invitation-notification-message"></p>
+        <div class="invitation-notification-actions">
+            <button class="decline-invitation-button" type="button">Decline</button>
+            <button class="accept-invitation-button" type="button">Accept</button>
+        </div>
+    </article>
+</template>
 
     <script src="../JS/api.js"></script>
     <script src="../JS/auth.js"></script>

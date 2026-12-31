@@ -4,5 +4,6 @@ const API_ENDPOINTS = {
     login: `${API_BASE_URL}/auth/login`,
     register: `${API_BASE_URL}/auth/register`,
     projects: `${API_BASE_URL}/projects`,
-    searchProjects: `${API_BASE_URL}/projects/search?name=`
+    searchProjects: `${API_BASE_URL}/projects/search?name=`,
+    invitations: `${API_BASE_URL}/invitations`
 };
