@@ -4,7 +4,7 @@ const userAvatar = document.getElementById("profile-avatar-button");
 
 const avatarColors = ["#7C3AED", "#F59AA3", "#86D9A0", "#93C5FD"];
 
-function getAvatarColor(userId){
+export function getAvatarColor(userId){
     const index = (Number(userId - 1) % avatarColors.length);
     return avatarColors[index];
 }
@@ -14,7 +14,7 @@ if(Name && userAvatar && userId){
     userAvatar.style.backgroundColor = getAvatarColor(userId);
 }
 
-function createMemberAvatar(user){
+export function createMemberAvatar(user){
     const avatar = document.createElement("span");
     avatar.className = "member-avatar";
     const name = user.name;

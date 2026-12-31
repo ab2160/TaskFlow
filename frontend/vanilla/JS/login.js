@@ -1,4 +1,10 @@
+import { API_ENDPOINTS } from "./api.js";
+import { isAuthenticated, saveToken } from "./auth.js";
+import { initializeNavigation } from "./navigation.js";
+
 const loginForm = document.getElementById("login-form");
+
+initializeNavigation();
 
 if (isAuthenticated()) {
     window.location.href = "project.html";
@@ -23,28 +29,24 @@ async function login(loginData, rememberMe) {
         if (!data.token) {
             throw new Error("Login response did not contain a token.");
         }
-
-        if (response.ok) {
-            saveToken(data.token, data.name, data.id, rememberMe);
-            window.location.href = "project.html";
-        }
+        saveToken(data.token, data.name, data.id, rememberMe);
+        window.location.href = "project.html";
     } catch (error) {
         console.error("Login error:", error.message);
+        alert("Unable to complete login. Please try again.");
     }
 }
 
-loginForm.addEventListener('submit', async (e) => {
+loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const identifier = document.getElementById('username-or-email').value.trim();
-    const password = document.getElementById('password').value;
-    const rememberMe = document.getElementById('rememberMe').checked;
-
+    const identifier = document.getElementById("username-or-email").value.trim();
+    const password = document.getElementById("password").value;
+    const rememberMe = document.getElementById("rememberMe").checked;
     const loginData = {
-        identifier: identifier,
-        password: password,
-        rememberMe: rememberMe
+        identifier,
+        password,
+        rememberMe
     };
-
     await login(loginData, rememberMe);
 });

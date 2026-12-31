@@ -1,9 +1,13 @@
-const registerForm = document.getElementById("registration-form");
+import { API_ENDPOINTS } from "./api.js";
+import { isAuthenticated } from "./auth.js";
+import { initializeNavigation } from "./navigation.js";
 
-if(isAuthenticated()){
+const registerForm = document.getElementById("registration-form");
+initializeNavigation();
+
+if (isAuthenticated()) {
     window.location.href = "project.html";
 }
-
 async function register(registerData) {
     try {
         const response = await fetch(API_ENDPOINTS.register, {

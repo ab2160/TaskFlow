@@ -1,4 +1,4 @@
-function saveToken(token, name, id, rememberMe){
+export function saveToken(token, name, id, rememberMe){
     sessionStorage.setItem("jwtToken", token);
     if (rememberMe) {
         localStorage.setItem("jwtToken", token);
@@ -10,15 +10,27 @@ function saveToken(token, name, id, rememberMe){
     localStorage.setItem("currentId", id);
 }
 
-function getToken(){
+export function getToken(){
     return sessionStorage.getItem("jwtToken") || localStorage.getItem("jwtToken");
 }
 
-function isAuthenticated(){
+export function getCurrentUser(){
+    const id = localStorage.getItem("currentId");
+    const name = localStorage.getItem("currentName");
+
+    if(!id || !getToken())
+        return null;
+    return {
+        id: Number(id),
+        name: name
+    }
+
+}
+export function isAuthenticated(){
     return getToken() !== null;
 }
 
-function logout(){
+export function logout(){
     sessionStorage.removeItem("jwtToken");
     localStorage.removeItem("jwtToken");
     localStorage.removeItem("currentName");
