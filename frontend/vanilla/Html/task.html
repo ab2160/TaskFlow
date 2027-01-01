@@ -22,8 +22,7 @@
 
             <nav class="navigation-links">
                 <a href="project.html" class="nav-link">Project</a>
-                <a href="myResources.html" class="resource-section">My Resources</a>
-                <button id="open-invitation-button" type="button">Invitation</button>
+                <button id="open-invitation-button" type="button" hidden>Invitation</button>
                 <button id="theme-toggle-button" aria-label="Toggle Theme">☼</button>
                 <div class="profile-container">
                     <button id="profile-avatar-button" type="button" aria-label="Open Profile Menu"></button>
@@ -66,39 +65,24 @@
                     </div>
                     <div class="resource-list-header">
                         <h3>Files</h3>
-                        <span class="resource-count">4 files</span>
+                        <span class="resource-count">0 files</span>
                     </div>
-                    <div class="task-resource-list" id="task-resource-list">
+                    <div class="task-resource-list" id="task-resource-list"></div>
+
+                    <template id="task-resource-template">
                         <article class="task-resource-card">
                             <div class="task-resource-information">
-                                <h4 class="task-resource-name">Project Brief.pdf</h4>
-                                <p class="task-resource-size">PDF - 1.2 MB</p>
-                                <p class="task-resource-uploader">Beka</p>
-                                <span class="task-resource-date">Dec 7, 2026</span>
+                                <h4 class="task-resource-name"></h4>
+                                <p class="task-resource-size"></p>
+                                <p class="task-resource-uploader"></p>
+                                <span class="task-resource-date"></span>
                             </div>
-
                             <div class="task-resource-actions">
-                                <button class="download-resource-button" type="button"
-                                    aria-label="Download button">⤓</button>
-                                <button class="delete-resource-button" type="button"
-                                    aria-label="Delete button">🗑︎</button>
+                                <button class="download-resource-button" type="button" aria-label="Download resource">⤓</button>
+                                <button class="delete-resource-button" type="button" aria-label="Delete resource">🗑︎</button>
                             </div>
                         </article>
-
-                        <article class="task-resource-card">
-                            <div class="task-resource-information">
-                                <h4 class="task-resource-name">UI Kit.fig</h4>
-                                <p class="task-resource-size">FIG - 8.4 MB</p>
-                                <p class="task-resource-uploader">Kalab</p>
-                                <span class="task-resource-date">Dec 8, 2026</span>
-                            </div>
-
-                            <div class="task-resource-actions">
-                                <button class="download-resource-button" type="button">⤓</button>
-                                <button class="delete-resource-button" type="button">🗑︎</button>
-                            </div>
-                        </article>
-                    </div>
+                    </template>
                 </aside>
             </div>
 

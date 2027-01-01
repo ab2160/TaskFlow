@@ -18,7 +18,7 @@ export function getProjectColumn(status) {
     }
 }
 
-export function createProjectCard(project) {
+export function createProjectCard(project, currentUser) {
     const template = document.getElementById("project-card-template");
     const card = template.content.querySelector(".project-card").cloneNode(true);
     card.dataset.ownerId = project.owner?.id || "";
@@ -33,6 +33,21 @@ export function createProjectCard(project) {
     if (project.owner) {
         const ownerAvatar = createMemberAvatar(project.owner);
         avatarContainer.appendChild(ownerAvatar);
+    }
+
+    const editButton =  card.querySelector(".edit-project-button");
+    const deleteButton = card.querySelector(".delete-project-button");
+    const leaveButton = card.querySelector(".leave-project-button");
+
+    if(!currentUser){
+        editButton.hidden = true;
+        deleteButton.hidden = true;
+        leaveButton.hidden = true;
+    }else{
+        const isOwner = String(project.owner?.id) === String(currentUser.id);
+        editButton.hidden = !isOwner;
+        deleteButton.hidden = !isOwner;
+        leaveButton.hidden = isOwner;
     }
     return card;
 }

@@ -1,6 +1,4 @@
-import { saveProject } from "./projectApi.js";
-import { fetchProjects } from "./projectApi.js";
-import { deleteProject } from "./projectApi.js";
+import { saveProject, deleteProject, leaveProject } from "./projectApi.js";
 
 export function initializeProjectModals(loadProjects) {
     const createProjectButton = document.getElementById("create-project-button");
@@ -10,19 +8,26 @@ export function initializeProjectModals(loadProjects) {
     const createProjectForm = document.getElementById("create-project-form");
     const projectFormError = document.getElementById("project-form-error");
     const projectStatusGroup = document.getElementById("project-status-group");
+    const submitButton = document.getElementById("submit-project-button");
 
     const deleteProjectModal = document.getElementById("delete-project-modal");
     const deleteProjectMessage = document.getElementById("delete-project-message");
     const deleteProjectError = document.getElementById("delete-project-error");
     const confirmDeleteProjectButton = document.getElementById("confirm-delete-project-button");
-
-
     const projectBoard = document.querySelector(".project-board");
     const closeDeleteModalButton = document.getElementById("close-delete-modal-button");
     const cancelDeleteModalButton = document.getElementById("cancel-delete-project-button");
 
+    const leaveProjectModal = document.getElementById("leave-project-modal");
+    const leaveProjectMessage = document.getElementById("leave-project-message");
+    const leaveProjectError = document.getElementById("leave-project-error");
+    const closeLeaveModalButton = document.getElementById("close-leave-modal-button");
+    const confirmLeaveProjectButton = document.getElementById("confirm-leave-project-button");
+    const cancelLeaveProjectButton = document.getElementById("cancel-leave-project-button");
+
     let editingProjectId = null;
     let deletingProjectId = null;
+    let leavingProjectId = null;
 
     createProjectButton.addEventListener("click", () => {
         editingProjectId = null;
@@ -69,45 +74,64 @@ export function initializeProjectModals(loadProjects) {
         }
     });
 
-    createProjectForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const submitButton = document.getElementById("submit-project-button");
-        const isUpdate = editingProjectId !== null;
-        const projectId = editingProjectId;
-        const deadline = document.getElementById("project-deadline").value;
-        const now = new Date();
-        const currentTime = now.toTimeString().slice(0, 8);
+    closeLeaveModalButton.addEventListener("click", () => {
+        leaveProjectModal.classList.remove("open");
+        leavingProjectId = null;
+    });
 
-        const projectData = {
-            name: document.getElementById("project-name").value.trim(),
-            description: document.getElementById("project-description").value.trim(),
-            deadline: deadline ? `${deadline}T${currentTime}` : null
-        };
+    cancelLeaveProjectButton.addEventListener("click", () => {
+        leaveProjectModal.classList.remove("open");
+        leavingProjectId = null;
+    });
 
-        if (isUpdate) {
-            projectData.status = document.getElementById("project-status").value;
-        }
-
-        submitButton.disabled = true;
-        submitButton.textContent = isUpdate ? "Updating..." : "Creating...";
-        projectFormError.textContent = "";
-        projectFormError.hidden = true;
-        try {
-            const success = await saveProject(projectData, projectId);
-            if (success) {
-                createProjectModal.classList.remove("open");
-                createProjectForm.reset();
-                editingProjectId = null;
-                await loadProjects();
-            }
-        } finally {
-            submitButton.disabled = false;
-            submitButton.textContent =
-                editingProjectId === null ? "Create Project" : "Update Project";
+    leaveProjectModal.addEventListener("click", (e) => {
+        if (e.target === leaveProjectModal) {
+            leaveProjectModal.classList.remove("open");
+            leavingProjectId = null;
         }
     });
 
-        projectBoard.addEventListener("click", (e) => {
+    createProjectForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (submitButton.disabled) 
+        return;
+    const isUpdate = editingProjectId !== null;
+    const projectId = editingProjectId;
+    const deadline = document.getElementById("project-deadline").value;
+    const currentTime = new Date().toTimeString().slice(0, 8);
+    const projectData = {
+        name: document.getElementById("project-name").value.trim(),
+        description: document.getElementById("project-description").value.trim(),
+        deadline: deadline ? `${deadline}T${currentTime}` : null
+    };
+    if (isUpdate) {
+        projectData.status = document.getElementById("project-status").value;
+    }
+    submitButton.disabled = true;
+    submitButton.textContent = isUpdate ? "Updating..." : "Creating...";
+    projectFormError.textContent = "";
+    projectFormError.hidden = true;
+    try {
+        await saveProject(projectData, projectId);
+        createProjectModal.classList.remove("open");
+        createProjectForm.reset();
+        editingProjectId = null;
+
+    } catch (error) {
+        projectFormError.textContent = error.message;
+        projectFormError.hidden = false;
+        return;
+
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent =
+            editingProjectId === null ? "Create Project" : "Update Project";
+    }
+    await loadProjects();
+});
+
+    projectBoard.addEventListener("click", (e) => {
         const editButton = e.target.closest(".edit-project-button");
         if (editButton) {
             const projectCard = editButton.closest(".project-card");
@@ -141,6 +165,21 @@ export function initializeProjectModals(loadProjects) {
             return;
         }
 
+        const leaveButton = e.target.closest(".leave-project-button");
+        if (leaveButton) {
+            const projectCard = leaveButton.closest(".project-card");
+            leavingProjectId = projectCard.dataset.projectId;
+            const projectName = projectCard.querySelector(".project-card-title").textContent;
+            leaveProjectMessage.textContent =
+                `Are you sure you want to leave "${projectName}"?\n\n` +
+                "You will lose access to this project's tasks and resources.";
+            leaveProjectError.textContent = "";
+            leaveProjectError.hidden = true;
+            projectCard.querySelector(".project-menu-dropdown").hidden = true;
+            leaveProjectModal.classList.add("open");
+            return;
+        }
+
         const menuButton = e.target.closest(".project-menu-button");
         if (menuButton) {
             const projectCard = menuButton.closest(".project-card");
@@ -170,6 +209,31 @@ export function initializeProjectModals(loadProjects) {
         } finally {
             confirmDeleteProjectButton.disabled = false;
             confirmDeleteProjectButton.textContent = "Delete Project";
+        }
+    });
+
+    confirmLeaveProjectButton.addEventListener("click", async () => {
+        if (leavingProjectId === null)
+            return;
+        confirmLeaveProjectButton.disabled = true;
+        confirmLeaveProjectButton.textContent = "Leaving...";
+        leaveProjectError.textContent = "";
+        leaveProjectError.hidden = true;
+        let success = false;
+        try {
+            await leaveProject(leavingProjectId);
+            success = true;
+            leaveProjectModal.classList.remove("open");
+            leavingProjectId = null;
+        } catch (error) {
+            leaveProjectError.textContent = error.message;
+            leaveProjectError.hidden = false;
+        } finally {
+            confirmLeaveProjectButton.disabled = false;
+            confirmLeaveProjectButton.textContent = "Leave Project";
+        }
+        if (success) {
+            await loadProjects();
         }
     });
 }

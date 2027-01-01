@@ -1,10 +1,12 @@
 import { initializeNavigation } from "./commonJs/navigation.js";
 import {fetchCurrentProject, fetchProjectMembers} from "./tasks/taskApi.js";
+import { getCurrentUser } from "./commonJs/auth.js";
 import { displayChatMembers } from "./tasks/taskMembers.js";
 import { initializeTaskModals } from "./tasks/taskModals.js";
 import { initializeTaskSidebar } from "./tasks/taskSidebar.js";
 import { initializeTaskChat } from "./tasks/taskChat.js";
 import {initializeInvitationSearch} from "./invitations/invitationSearch.js";
+import { initializeTaskResources } from "./resources/taskResources.js";
 
 async function loadCurrentProject(projectId) {
     try {
@@ -12,6 +14,10 @@ async function loadCurrentProject(projectId) {
         document.getElementById("current-project-name").textContent = project.name;
         document.getElementById("current-project-description").textContent = project.description || "No description";
         document.getElementById("project-status").textContent = project.status;
+        const currentUser = getCurrentUser();
+        const invitationButton = document.getElementById("open-invitation-button");
+        const isOwner = currentUser && String(project.owner?.id) === String(currentUser.id);
+        invitationButton.hidden = !isOwner;
         const members = await fetchProjectMembers(projectId);
         displayChatMembers(project, members);
     } catch (error) {
@@ -33,4 +39,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     await loadCurrentProject(projectId);
     initializeInvitationSearch(projectId);
-})
+    initializeTaskResources(projectId);
+});

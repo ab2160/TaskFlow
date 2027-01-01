@@ -5,5 +5,6 @@ export const API_ENDPOINTS = {
     register: `${API_BASE_URL}/auth/register`,
     projects: `${API_BASE_URL}/projects`,
     searchProjects: `${API_BASE_URL}/projects/search?name=`,
-    invitations: `${API_BASE_URL}/invitations`
+    invitations: `${API_BASE_URL}/invitations`,
+    resources: `${API_BASE_URL}/resources`
 };

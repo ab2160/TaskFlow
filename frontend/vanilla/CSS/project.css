@@ -307,7 +307,8 @@
     background-color: #F1F5F9;
 }
 
-.delete-project-button {
+.delete-project-button,
+.leave-project-button {
     color: #DC2626;
 }
 
@@ -426,7 +427,8 @@
 }
 
 #close-modal-button,
-#close-delete-modal-button {
+#close-delete-modal-button,
+#close-leave-modal-button {
     background: none;
     border: none;
     font-size: 28px;
@@ -536,8 +538,18 @@
     background-color: #0c162d;
 }
 
+#submit-project-button:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
 #confirm-delete-project-button:hover {
     background-color: #B91C1C;
+}
+
+#confirm-delete-project-button:disabled{
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .form-error {
@@ -551,11 +563,58 @@
     line-height: 1.5;
 }
 
+#leave-project-message {
+    color: #566780;
+    line-height: 1.6;
+    white-space: pre-line;
+    margin: 15px 0 25px;
+}
+
+#leave-project-error {
+    color: #DC2626;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+#leave-project-error[hidden] {
+    display: none;
+}
+
+#confirm-leave-project-button {
+    background-color: #DC2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#confirm-leave-project-button:hover {
+    background-color: #B91C1C;
+}
+
+#confirm-leave-project-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#cancel-leave-project-button {
+    background-color: #F1F5F9;
+    color: #142B4D;
+    border: 1px solid #D5DCE7;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
 #project-status-group[hidden],
 .form-error[hidden] {
     display: none;
 }
-
 
 .invitation-notifications {
     position: fixed;

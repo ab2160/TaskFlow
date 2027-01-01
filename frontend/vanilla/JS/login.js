@@ -1,6 +1,6 @@
-import { API_ENDPOINTS } from "./api.js";
-import { isAuthenticated, saveToken } from "./auth.js";
-import { initializeNavigation } from "./navigation.js";
+import { API_ENDPOINTS } from "./commonJs/api.js";
+import { isAuthenticated, saveToken } from "./commonJs/auth.js";
+import { initializeNavigation } from "./commonJs/navigation.js";
 
 const loginForm = document.getElementById("login-form");
 

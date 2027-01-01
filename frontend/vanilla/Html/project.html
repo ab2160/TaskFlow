@@ -21,7 +21,6 @@
 
             <nav class="navigation-links">
                 <a href="project.html" class="nav-link">Project</a>
-                <a href="myResources.html" class="resource-section">My Resources</a>
                 <button id="create-project-button" type="button">+ Create</button>
                 <button id="theme-toggle-button" aria-label="Theme toggle">☼</button>
 
@@ -39,6 +38,7 @@
     </header>
 
     <main id="project-dashboard">
+
         <div class="project-search-container">
             <div class="project-search-box">
                 <input type="search" id="project-search-input" placeholder="Search projects..."
@@ -105,6 +105,7 @@
                         <div class="project-menu-dropdown" hidden>
                             <button class="edit-project-button" type="button">Edit Project</button>
                             <button class="delete-project-button" type="button">Delete Project</button>
+                            <button class="leave-project-button" type="button" hidden>Leave Project</button>
                         </div>
                     </div>
                     <div class="drag-handle-container">
@@ -174,7 +175,8 @@
                     <h2 id="delete-project-title">Delete Project?</h2>
                     <button id="close-delete-modal-button" type="button" aria-label="Close">&times;</button>
                 </div>
-                <p id="delete-project-message">Are you sure you want to delete this project? This action cannot be undone.</p>
+                <p id="delete-project-message">Are you sure you want to delete this project? This action cannot be
+                    undone.</p>
                 <p class="form-error" id="delete-project-error" hidden></p>
                 <div class="modal-actions">
                     <button id="cancel-delete-project-button" type="button">Cancel</button>
@@ -182,28 +184,44 @@
                 </div>
             </div>
         </div>
+
+        <div class="modal" id="leave-project-modal">
+            <div class="create-project-modal" role="dialog">
+                <div class="modal-header">
+                    <h2 id="leave-modal-title">Leave Project?</h2>
+                    <button id="close-leave-modal-button" type="button" aria-label="Close leave project">&times;</button>
+                </div>
+                <p id="leave-project-message"></p>
+                <p id="leave-project-error" role="alert" hidden></p>
+                <div class="modal-actions">
+                    <button id="cancel-leave-project-button" type="button">Cancel</button>
+                    <button id="confirm-leave-project-button" type="button">Leave Project</button>
+                </div>
+            </div>
+        </div>
+
     </main>
 
     <div class="invitation-notifications" id="invitation-notifications"></div>
 
     <template id="invitation-notification-template">
-    <article class="invitation-notification">
-        <div class="invitation-notification-header">
-            <span class="invitation-icon">✉</span>
-            <div class="invitation-notification-title">
-                <h3>Project Invitation</h3>
-                <p>You have been invited to collaborate.</p>
+        <article class="invitation-notification">
+            <div class="invitation-notification-header">
+                <span class="invitation-icon">✉</span>
+                <div class="invitation-notification-title">
+                    <h3>Project Invitation</h3>
+                    <p>You have been invited to collaborate.</p>
+                </div>
             </div>
-        </div>
-        <p class="invitation-notification-message"></p>
-        <div class="invitation-notification-actions">
-            <button class="decline-invitation-button" type="button">Decline</button>
-            <button class="accept-invitation-button" type="button">Accept</button>
-        </div>
-    </article>
-</template>
+            <p class="invitation-notification-message"></p>
+            <div class="invitation-notification-actions">
+                <button class="decline-invitation-button" type="button">Decline</button>
+                <button class="accept-invitation-button" type="button">Accept</button>
+            </div>
+        </article>
+    </template>
 
-<script type="module" src="../JS/project.js"></script>
+    <script type="module" src="../JS/project.js"></script>
 </body>
 
 </html>

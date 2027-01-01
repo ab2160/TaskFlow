@@ -1,6 +1,6 @@
-import { API_ENDPOINTS } from "./api.js";
-import { isAuthenticated } from "./auth.js";
-import { initializeNavigation } from "./navigation.js";
+import { API_ENDPOINTS } from "./commonJs/api.js";
+import { isAuthenticated } from "./commonJs/auth.js";
+import { initializeNavigation } from "./commonJs/navigation.js";
 
 const registerForm = document.getElementById("registration-form");
 initializeNavigation();

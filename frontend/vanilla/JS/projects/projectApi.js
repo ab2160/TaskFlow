@@ -55,3 +55,22 @@ export async function deleteProject(projectId) {
     }
     return true;
 }
+
+//Leave project (A member)
+export async function leaveProject(projectId) {
+    const response = await fetch(
+        `${API_ENDPOINTS.projects}/${projectId}/leave`,
+        {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${getToken()}`
+            }
+        }
+    );
+    if (!response.ok) {
+        const errorMessage = await response.text();
+        console.error("Leave project failed:", response.status, errorMessage);
+        throw new Error(`Failed to leave project (HTTP ${response.status}).`);
+    }
+    return true;
+}
