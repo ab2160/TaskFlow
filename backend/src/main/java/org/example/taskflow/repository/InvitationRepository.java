@@ -13,5 +13,5 @@ import java.util.Optional;
 public interface InvitationRepository extends JpaRepository<Invitation, Long> {
     List<Invitation> findByInviteeEmail(String inviteeEmail);
     Optional<Invitation> findByProjectAndInviteeEmailAndStatus(Project project, String inviteeEmail, InvitationStatus status);
-
+    void deleteByProject(Project project);
 }

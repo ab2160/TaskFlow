@@ -4,6 +4,7 @@ import org.example.taskflow.entity.Project;
 import org.example.taskflow.entity.ProjectMember;
 import org.example.taskflow.entity.User;
 import org.example.taskflow.enums.ProjectStatus;
+import org.example.taskflow.repository.InvitationRepository;
 import org.example.taskflow.repository.ProjectMemberRepository;
 import org.example.taskflow.repository.ProjectRepository;
 import org.example.taskflow.dto.ProjectRequest;
@@ -11,6 +12,7 @@ import org.example.taskflow.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDateTime;
@@ -21,11 +23,13 @@ public class ProjectService {
     private final UserRepository userRepository;
     private final ProjectRepository repository;
     private  final ProjectMemberRepository projectMemberRepository;
+    private final InvitationRepository invitationRepository;
 
-    public ProjectService(UserRepository userRepository, ProjectRepository repository, ProjectMemberRepository projectMemberRepository) {
+    public ProjectService(UserRepository userRepository, ProjectRepository repository, ProjectMemberRepository projectMemberRepository, InvitationRepository invitationRepository) {
         this.userRepository = userRepository;
         this.repository = repository;
         this.projectMemberRepository = projectMemberRepository;
+        this.invitationRepository = invitationRepository;
     }
 
     private User getCurrentUser(){
@@ -97,6 +101,7 @@ public class ProjectService {
         return Optional.of(project);
     }
 
+    @Transactional
     public boolean deleteProject(Long id) {
         Project project = repository.findById(id).orElseThrow(() ->
                         new ResponseStatusException(
@@ -118,6 +123,7 @@ public class ProjectService {
                     "Only the project owner can delete this project"
             );
         }
+        invitationRepository.deleteByProject(project);
         repository.delete(project);
         return true;
     }
