@@ -61,3 +61,23 @@ export async function fetchTaskSteps(taskId) {
     }
     return await response.json();
 }
+
+export async function createTask(projectId, taskData) {
+    const response = await fetch(
+        `${API_ENDPOINTS.projects}/${projectId}/tasks`,
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${getToken()}`
+            },
+            body: JSON.stringify(taskData)
+        }
+    );
+    if (!response.ok) {
+        const errorMessage = await response.text();
+        console.error("Task creation failed:", response.status, errorMessage);
+        throw new Error(`Failed to create task (HTTP ${response.status}).`);
+    }
+    return true;
+}

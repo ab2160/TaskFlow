@@ -21,6 +21,7 @@ async function loadCurrentProject(projectId) {
         invitationButton.hidden = !isOwner;
         const members = await fetchProjectMembers(projectId);
         displayChatMembers(project, members);
+        return project;
     } catch (error) {
         console.error("Error loading current project:", error.message);
     }
@@ -60,7 +61,6 @@ async function loadTasks(projectId) {
 
 document.addEventListener("DOMContentLoaded", async () => {
     initializeNavigation();
-    initializeTaskModals();
     initializeTaskSidebar();
     initializeTaskChat();
 
@@ -70,7 +70,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         console.error("Project ID is missing");
         return;
     }
-    await loadCurrentProject(projectId);
+    const project = await loadCurrentProject(projectId);
+    initializeTaskModals(projectId, () => loadTasks(projectId), project);   
     await loadTasks(projectId);
     initializeInvitationSearch(projectId);
     initializeTaskResources(projectId);

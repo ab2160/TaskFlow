@@ -7,8 +7,8 @@ body {
     padding: 8px 10px;
 }
 
-#open-invitation-button{
-        padding: 10px 20px;
+#open-invitation-button {
+    padding: 10px 20px;
     font-size: 16px;
     font-weight: 100;
     background-color: #0B1E4F;
@@ -18,7 +18,7 @@ body {
     cursor: pointer;
 }
 
-#open-invitation-button:hover{
+#open-invitation-button:hover {
     background-color: #09173C;
 }
 
@@ -1150,6 +1150,20 @@ body {
     background-color: #0c162d;
 }
 
+#submit-task-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#task-form-error {
+    color: #DC2626;
+    font-size: 13px;
+}
+
+#task-form-error[hidden] {
+    display: none;
+}
+
 .invitation-modal-description {
     margin: 0 0 20px;
     font-size: 14px;
@@ -1263,17 +1277,18 @@ body {
 
 
 @media (max-width: 1024px) {
-    #open-invitation-button{
+    #open-invitation-button {
         display: none;
     }
 
-    .navigation-links.open > #open-invitation-button{
+    .navigation-links.open>#open-invitation-button {
         display: block;
         position: absolute;
         right: 10px;
         width: 180px;
     }
-    .navigation-links.open > #open-invitation-button:nth-child(3) {
+
+    .navigation-links.open>#open-invitation-button:nth-child(3) {
         top: calc(100% + 90px);
     }
 

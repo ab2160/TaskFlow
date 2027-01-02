@@ -66,7 +66,7 @@ public class TaskService {
             if (!isOwner) {
                 throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only owner can assign tasks");
             }
-            assignedUser = userRepository.findByUsername(request.getAssignedUsername()).orElse(null);
+            assignedUser = userRepository.findByEmail(request.getAssignedUsername());
             if (assignedUser == null){
                 throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Assigned user not found");
             }
