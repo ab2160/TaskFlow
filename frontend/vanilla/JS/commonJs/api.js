@@ -6,5 +6,6 @@ export const API_ENDPOINTS = {
     projects: `${API_BASE_URL}/projects`,
     searchProjects: `${API_BASE_URL}/projects/search?name=`,
     invitations: `${API_BASE_URL}/invitations`,
-    resources: `${API_BASE_URL}/resources`
+    resources: `${API_BASE_URL}/resources`,
+    tasks: `${API_BASE_URL}/tasks`
 };

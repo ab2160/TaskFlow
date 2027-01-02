@@ -1,5 +1,5 @@
 import { initializeNavigation } from "./commonJs/navigation.js";
-import {fetchCurrentProject, fetchProjectMembers} from "./tasks/taskApi.js";
+import {fetchCurrentProject, fetchProjectMembers, fetchProjectTasks, fetchTaskSteps} from "./tasks/taskApi.js";
 import { getCurrentUser } from "./commonJs/auth.js";
 import { displayChatMembers } from "./tasks/taskMembers.js";
 import { initializeTaskModals } from "./tasks/taskModals.js";
@@ -7,6 +7,7 @@ import { initializeTaskSidebar } from "./tasks/taskSidebar.js";
 import { initializeTaskChat } from "./tasks/taskChat.js";
 import {initializeInvitationSearch} from "./invitations/invitationSearch.js";
 import { initializeTaskResources } from "./resources/taskResources.js";
+import { getTaskColumn, createTaskCard, displayTaskSteps, updateTaskCounts, updateProjectProgress } from "./tasks/taskCards.js";
 
 async function loadCurrentProject(projectId) {
     try {
@@ -25,6 +26,38 @@ async function loadCurrentProject(projectId) {
     }
 }
 
+async function loadTasks(projectId) {
+    try {
+        const tasks = await fetchProjectTasks(projectId);
+        document.querySelectorAll(".task-list").forEach(list => {
+            list.innerHTML = "";
+        });
+
+        for (const task of tasks) {
+            const column = getTaskColumn(task.status);
+            if (!column) {
+                console.warn("Unknown task status:", task.status);
+                continue;
+            }
+            const card = createTaskCard(task);
+            column.appendChild(card);
+
+            try {
+                const steps = await fetchTaskSteps(task.id);
+                displayTaskSteps(card, steps);
+            } catch (error) {
+                console.error(`Failed to load steps for task ${task.id}:`,error.message);
+            }
+        }
+
+        updateTaskCounts();
+        updateProjectProgress();
+
+    } catch (error) {
+        console.error("Error loading tasks:", error.message);
+    }
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
     initializeNavigation();
     initializeTaskModals();
@@ -38,6 +71,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
     await loadCurrentProject(projectId);
+    await loadTasks(projectId);
     initializeInvitationSearch(projectId);
     initializeTaskResources(projectId);
 });
